@@ -6,7 +6,8 @@ locator: maintainer-confirmed:internal-v2-magview-clarifications
 version_scope: >-
   Internal EMBED V2 patient identity, imaging-episode linkage, finding and procedure identity,
   date deidentification, procedure reliability, specimen uncertainty, categorical normalization,
-  pathology severity, and registry linkage semantics.
+  pathology severity, registry linkage semantics, and demographic and finding-number missing
+  states.
 notes:
   - >-
     Confirms that empi_anon persists across a patient's records within internal V2 and supports
@@ -24,3 +25,10 @@ notes:
   - >-
     Confirms that every exam-level field is invariant across repeated rows for one accession and
     that conflicting repeated values are data-quality errors.
+  - >-
+    Confirms that Unknown and Not Recorded in MagView demographic columns are distinct recorded
+    missing states to keep as written, and accepts Decline to Answer as reasonably grouped with
+    them as a missing state.
+  - >-
+    States that MagView finding number 0 is probably not a valid finding number; this is not
+    confirmed.

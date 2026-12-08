@@ -35,6 +35,8 @@ about:
   - demographics.weight
   - demographics.race
   - demographics.ethnicity
+  - demographics.gender_description
+  - demographics.language
   - pathology.diagnosis_code_slot
   - pathology.severity
   - breast.side
@@ -142,11 +144,19 @@ claims:
     status: verified
     caveats:
       - >-
-        Category completeness and the distinction between null and an explicit unknown
-        remain unresolved.
+        Category completeness remains unresolved; Unknown is a recorded missing state distinct
+        from null (see demographic-missing-states).
       - Values repeat on every MagView row and can differ within a patient.
     sources:
       - internal-v2.cohort-labeling-maintainer-confirmation
+  demographic-missing-states:
+    statement: >-
+      In MagView demographic columns, Unknown, Not Recorded, and Decline to Answer are recorded
+      missing states, distinct from each other and from null; Other is a category, not a missing
+      state.
+    status: reconciled
+    sources:
+      - internal-v2.magview-maintainer-clarifications
   biopsy-technique-groups:
     statement: >-
       Biopsy-technique codes group as tissue biopsy (CB, EB, MR, MRX, SB, TB, UB, with surgery

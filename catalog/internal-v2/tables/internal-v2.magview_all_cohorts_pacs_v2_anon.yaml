@@ -459,6 +459,14 @@ columns:
             finding.
         cites:
           - internal-v2.magview-representation-context#synthetic-contralateral-negative-finding
+      "0":
+        representation: "0"
+        meaning: Unresolved finding number; probably not a valid finding number
+        status: unresolved
+        caveats:
+          - Do not treat 0 as a finding or as the synthetic contralateral finding -9.
+        cites:
+          - internal-v2.magview-coded-values-context#unlisted-source-codes
   asses:
     type: string
     nullable: true
@@ -1732,6 +1740,23 @@ columns:
     nullable: true
     maps:
       - {id: demographics.gender_description, mapping: direct}
+    interpretations:
+      Unknown:
+        representation: Unknown
+        meaning: Recorded missing state; the value is unknown
+        status: verified
+        caveats:
+          - Distinct from other recorded missing states and from null; keep as written.
+        cites:
+          - internal-v2.magview-coded-values-context#demographic-missing-states
+      Not Recorded:
+        representation: Not Recorded
+        meaning: Recorded missing state; no value was recorded
+        status: verified
+        caveats:
+          - Distinct from Unknown and from null; keep as written.
+        cites:
+          - internal-v2.magview-coded-values-context#demographic-missing-states
   race:
     type: string
     nullable: true
@@ -1741,6 +1766,15 @@ columns:
         Cite internal-v2.magview-coded-values-context#self-reported-race-ethnicity.
     maps:
       - {id: demographics.race, mapping: direct}
+    interpretations:
+      Unknown:
+        representation: Unknown
+        meaning: Recorded missing state; the value is unknown
+        status: verified
+        caveats:
+          - Distinct from other recorded missing states and from null; keep as written.
+        cites:
+          - internal-v2.magview-coded-values-context#demographic-missing-states
   ethnicity:
     type: string
     nullable: true
@@ -1750,11 +1784,37 @@ columns:
         Cite internal-v2.magview-coded-values-context#self-reported-race-ethnicity.
     maps:
       - {id: demographics.ethnicity, mapping: direct}
+    interpretations:
+      Unknown:
+        representation: Unknown
+        meaning: Recorded missing state; the value is unknown
+        status: verified
+        caveats:
+          - Distinct from other recorded missing states and from null; keep as written.
+        cites:
+          - internal-v2.magview-coded-values-context#demographic-missing-states
   patient_language:
     type: string
     nullable: true
     maps:
       - {id: demographics.language, mapping: direct}
+    interpretations:
+      Unknown:
+        representation: Unknown
+        meaning: Recorded missing state; the value is unknown
+        status: verified
+        caveats:
+          - Distinct from other recorded missing states and from null; keep as written.
+        cites:
+          - internal-v2.magview-coded-values-context#demographic-missing-states
+      Decline to Answer:
+        representation: Decline to Answer
+        meaning: Recorded missing state; the patient declined to state a language
+        status: reconciled
+        caveats:
+          - Distinct from Unknown and from null; keep as written.
+        cites:
+          - internal-v2.magview-coded-values-context#demographic-missing-states
   PATIENT_BIRTH_DT_anon:
     type: timestamp[ns]
     nullable: true
