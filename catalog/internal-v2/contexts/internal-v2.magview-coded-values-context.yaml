@@ -210,3 +210,32 @@ claims:
       - internal-v2.v1-open-dictionary-comparison
       - internal-v2.v2-open-legend-comparison
       - internal-v2.magview-coded-value-observation
+  numeric-zero-pattern:
+    statement: >-
+      MagView pathology size, count, and margin columns are populated on procedure rows, are not
+      null there, and hold 0 as their only or predominant value; invsize is 0 on rows coded
+      invasive cancer and node_pos is 0 on rows coded pN1a, where a true value is non-zero.
+      height is never null and holds 0 as its predominant value.
+    status: verified
+    caveats:
+      - >-
+        Describes the represented values only; how and why values were set at entry is not
+        documented.
+    sources:
+      - internal-v2.magview-pathology-observation
+      - internal-v2.magview-coded-value-observation
+  numeric-zero-fill:
+    statement: >-
+      In these columns 0 most likely marks a value that was not entered rather than a measured
+      zero, because a never-null column whose dominant value is 0 is the expected form of a blank
+      field; for invsize and node_pos this is certain.
+    status: unverified
+    caveats:
+      - >-
+        Inferred from the represented pattern; whether 0 is ever a true measurement in a given
+        row is not established, and 0 and a real small value cannot be told apart.
+      - Do not count a 0 as a measured size, a negative node count, or a zero margin.
+    sources:
+      - internal-v2.magview-pathology-observation
+      - internal-v2.magview-coded-value-observation
+      - internal-v2.cohort-labeling-maintainer-confirmation

@@ -720,6 +720,14 @@ columns:
           - Do not treat this source string as a validated count.
         cites:
           - internal-v2.magview-coded-values-context#numeric-exceptions
+      "0":
+        representation: "0"
+        represented_values: ["0", "0.0"]
+        meaning: Often written when no value was entered, but a true zero is plausible here
+        status: unresolved
+        cites:
+          - internal-v2.magview-coded-values-context#numeric-zero-pattern
+          - internal-v2.magview-coded-values-context#numeric-zero-fill
   otherfind:
     type: string
     nullable: true
@@ -849,6 +857,13 @@ columns:
         status: unresolved
         cites:
           - internal-v2.magview-coded-values-context#numeric-exceptions
+      "0":
+        representation: "0"
+        meaning: Often written when no value was entered, but a true zero is plausible here
+        status: unresolved
+        cites:
+          - internal-v2.magview-coded-values-context#numeric-zero-pattern
+          - internal-v2.magview-coded-values-context#numeric-zero-fill
   stable:
     type: int8
     nullable: true
@@ -1033,6 +1048,8 @@ columns:
         status: unresolved
         cites:
           - internal-v2.magview-coded-values-context#numeric-exceptions
+          - internal-v2.magview-coded-values-context#numeric-zero-pattern
+          - internal-v2.magview-coded-values-context#numeric-zero-fill
   mbpe_level:
     type: string
     nullable: true
@@ -1295,22 +1312,62 @@ columns:
     nullable: true
     maps:
       - {id: internal-v2.pathology.focus_count, mapping: direct}
+    interpretations:
+      "0":
+        representation: "0"
+        meaning: Probably written when no value was entered; the column holds no other value
+        status: unverified
+        cites:
+          - internal-v2.magview-coded-values-context#numeric-zero-pattern
+          - internal-v2.magview-coded-values-context#numeric-zero-fill
   specsize:
     type: int16
     nullable: true
     maps:
       - {id: internal-v2.pathology.specimen_size, mapping: direct}
+    interpretations:
+      "0":
+        representation: "0"
+        meaning: Probably written when no value was entered; a true zero cannot be told apart
+        status: unverified
+        cites:
+          - internal-v2.magview-coded-values-context#numeric-zero-pattern
+          - internal-v2.magview-coded-values-context#numeric-zero-fill
   specsize2:
     type: int16
     nullable: true
+    interpretations:
+      "0":
+        representation: "0"
+        meaning: Probably written when no value was entered; a true zero cannot be told apart
+        status: unverified
+        cites:
+          - internal-v2.magview-coded-values-context#numeric-zero-pattern
+          - internal-v2.magview-coded-values-context#numeric-zero-fill
   specsize3:
     type: int16
     nullable: true
+    interpretations:
+      "0":
+        representation: "0"
+        meaning: Probably written when no value was entered; a true zero cannot be told apart
+        status: unverified
+        cites:
+          - internal-v2.magview-coded-values-context#numeric-zero-pattern
+          - internal-v2.magview-coded-values-context#numeric-zero-fill
   dcissize:
     type: int16
     nullable: true
     maps:
       - {id: internal-v2.pathology.dcis_size, mapping: direct}
+    interpretations:
+      "0":
+        representation: "0"
+        meaning: Probably written when no value was entered; a true zero cannot be told apart
+        status: unverified
+        cites:
+          - internal-v2.magview-coded-values-context#numeric-zero-pattern
+          - internal-v2.magview-coded-values-context#numeric-zero-fill
   invsize:
     type: int16
     nullable: true
@@ -1338,6 +1395,13 @@ columns:
         status: unresolved
         cites:
           - internal-v2.magview-coded-values-context#numeric-exceptions
+      "0":
+        representation: "0"
+        meaning: Written when no value was entered; not a measured zero
+        status: verified
+        cites:
+          - internal-v2.magview-coded-values-context#numeric-zero-pattern
+          - internal-v2.magview-coded-values-context#numeric-zero-fill
   superior:
     type: int16
     nullable: true
@@ -1353,6 +1417,13 @@ columns:
         status: unresolved
         cites:
           - internal-v2.magview-coded-values-context#numeric-exceptions
+      "0":
+        representation: "0"
+        meaning: Probably written when no value was entered; a true zero cannot be told apart
+        status: unverified
+        cites:
+          - internal-v2.magview-coded-values-context#numeric-zero-pattern
+          - internal-v2.magview-coded-values-context#numeric-zero-fill
   inferior:
     type: double
     nullable: true
@@ -1360,6 +1431,15 @@ columns:
       - id: internal-v2.pathology.specimen_margin_distance
         mapping: direct
         direction: inferior
+    interpretations:
+      "0":
+        representation: "0"
+        represented_values: ["0", "0.0"]
+        meaning: Probably written when no value was entered; a true zero cannot be told apart
+        status: unverified
+        cites:
+          - internal-v2.magview-coded-values-context#numeric-zero-pattern
+          - internal-v2.magview-coded-values-context#numeric-zero-fill
   anterior:
     type: double
     nullable: true
@@ -1367,6 +1447,15 @@ columns:
       - id: internal-v2.pathology.specimen_margin_distance
         mapping: direct
         direction: anterior
+    interpretations:
+      "0":
+        representation: "0"
+        represented_values: ["0", "0.0"]
+        meaning: Probably written when no value was entered; a true zero cannot be told apart
+        status: unverified
+        cites:
+          - internal-v2.magview-coded-values-context#numeric-zero-pattern
+          - internal-v2.magview-coded-values-context#numeric-zero-fill
   posterior:
     type: double
     nullable: true
@@ -1382,11 +1471,27 @@ columns:
         status: unresolved
         cites:
           - internal-v2.magview-coded-values-context#numeric-exceptions
+      "0":
+        representation: "0"
+        represented_values: ["0", "0.0"]
+        meaning: Probably written when no value was entered; a true zero cannot be told apart
+        status: unverified
+        cites:
+          - internal-v2.magview-coded-values-context#numeric-zero-pattern
+          - internal-v2.magview-coded-values-context#numeric-zero-fill
   medial:
     type: int16
     nullable: true
     maps:
       - {id: internal-v2.pathology.specimen_margin_distance, mapping: direct, direction: medial}
+    interpretations:
+      "0":
+        representation: "0"
+        meaning: Probably written when no value was entered; a true zero cannot be told apart
+        status: unverified
+        cites:
+          - internal-v2.magview-coded-values-context#numeric-zero-pattern
+          - internal-v2.magview-coded-values-context#numeric-zero-fill
   lateral:
     type: double
     nullable: true
@@ -1394,6 +1499,15 @@ columns:
       - id: internal-v2.pathology.specimen_margin_distance
         mapping: direct
         direction: lateral
+    interpretations:
+      "0":
+        representation: "0"
+        represented_values: ["0", "0.0"]
+        meaning: Probably written when no value was entered; a true zero cannot be told apart
+        status: unverified
+        cites:
+          - internal-v2.magview-coded-values-context#numeric-zero-pattern
+          - internal-v2.magview-coded-values-context#numeric-zero-fill
   specinteg:
     type: string
     nullable: true
@@ -1413,6 +1527,14 @@ columns:
     nullable: true
     maps:
       - {id: internal-v2.pathology.specimen_number, mapping: direct}
+    interpretations:
+      "0":
+        representation: "0"
+        meaning: Probably written when no value was entered; the column holds no other value
+        status: unverified
+        cites:
+          - internal-v2.magview-coded-values-context#numeric-zero-pattern
+          - internal-v2.magview-coded-values-context#numeric-zero-fill
   specembed:
     type: string
     nullable: true
@@ -1472,36 +1594,93 @@ columns:
     nullable: true
     maps:
       - {id: internal-v2.pathology.sentinel_nodes_removed, mapping: direct}
+    interpretations:
+      "0":
+        representation: "0"
+        meaning: Often written when no value was entered, but a true zero is plausible here
+        status: unresolved
+        cites:
+          - internal-v2.magview-coded-values-context#numeric-zero-pattern
+          - internal-v2.magview-coded-values-context#numeric-zero-fill
   node_rem:
     type: int16
     nullable: true
     maps:
       - {id: internal-v2.pathology.nodes_removed, mapping: direct}
+    interpretations:
+      "0":
+        representation: "0"
+        meaning: Often written when no value was entered, but a true zero is plausible here
+        status: unresolved
+        cites:
+          - internal-v2.magview-coded-values-context#numeric-zero-pattern
+          - internal-v2.magview-coded-values-context#numeric-zero-fill
   node_pos:
     type: int16
     nullable: true
     maps:
       - {id: internal-v2.pathology.nodes_positive, mapping: direct}
+    interpretations:
+      "0":
+        representation: "0"
+        meaning: Written when no value was entered; not a measured zero
+        status: verified
+        cites:
+          - internal-v2.magview-coded-values-context#numeric-zero-pattern
+          - internal-v2.magview-coded-values-context#numeric-zero-fill
   macrometa:
     type: int16
     nullable: true
     maps:
       - {id: internal-v2.pathology.macrometastasis_count, mapping: direct}
+    interpretations:
+      "0":
+        representation: "0"
+        meaning: Probably written when no value was entered; a true zero cannot be told apart
+        status: unverified
+        cites:
+          - internal-v2.magview-coded-values-context#numeric-zero-pattern
+          - internal-v2.magview-coded-values-context#numeric-zero-fill
   micrometa:
     type: int16
     nullable: true
     maps:
       - {id: internal-v2.pathology.micrometastasis_count, mapping: direct}
+    interpretations:
+      "0":
+        representation: "0"
+        meaning: Probably written when no value was entered; a true zero cannot be told apart
+        status: unverified
+        cites:
+          - internal-v2.magview-coded-values-context#numeric-zero-pattern
+          - internal-v2.magview-coded-values-context#numeric-zero-fill
   isocell:
     type: int8
     nullable: true
     maps:
       - {id: internal-v2.pathology.isolated_cell_count, mapping: direct}
+    interpretations:
+      "0":
+        representation: "0"
+        meaning: Probably written when no value was entered; a true zero cannot be told apart
+        status: unverified
+        cites:
+          - internal-v2.magview-coded-values-context#numeric-zero-pattern
+          - internal-v2.magview-coded-values-context#numeric-zero-fill
   largedp:
     type: double
     nullable: true
     maps:
       - {id: internal-v2.pathology.largest_deposit_size, mapping: direct}
+    interpretations:
+      "0":
+        representation: "0"
+        represented_values: ["0", "0.0"]
+        meaning: Probably written when no value was entered; a true zero cannot be told apart
+        status: unverified
+        cites:
+          - internal-v2.magview-coded-values-context#numeric-zero-pattern
+          - internal-v2.magview-coded-values-context#numeric-zero-fill
   eic:
     type: string
     nullable: true
@@ -1525,6 +1704,14 @@ columns:
         mapping: direct
         notes:
           - Cite internal-v2.magview-coded-values-context#intake-body-measures.
+    interpretations:
+      "0":
+        representation: "0"
+        meaning: Probably the represented form of a missing height; not a measurement
+        status: unverified
+        cites:
+          - internal-v2.magview-coded-values-context#numeric-zero-pattern
+          - internal-v2.magview-coded-values-context#numeric-zero-fill
   weight:
     type: int16
     nullable: true
