@@ -1,0 +1,13 @@
+kind: source
+label: Internal V2 cancer-registry preprocessing record
+source_type: supporting_internal
+locator_type: logical_artifact
+locator: internal-v2 cancer-registry de-identification preprocessing notebook
+version_scope: >-
+  The processing that produced the internal registry table from the registry extract: date
+  assembly and missing-date-part handling, stage-group and TNM derivation, and receptor
+  derivation.
+notes:
+  - Supplied by the maintainer; written by the colleague who prepared the registry data.
+  - >-
+    Records how values were derived, not the clinical meaning of the registry's own codes.

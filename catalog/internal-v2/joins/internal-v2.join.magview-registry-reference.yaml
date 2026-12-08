@@ -1,0 +1,28 @@
+kind: join
+label: MagView registry pointer
+join_type: reference
+source_completeness: optional
+cardinality:
+  targets_per_source: zero_or_more
+  sources_per_target: zero_or_more
+evidence: [maintainer_confirmed, observed_source_values]
+hazards:
+  - >-
+    One pointer value can match several tumor records; a one-to-one join duplicates or drops
+    registry tumors.
+  - >-
+    MagView writes the identifier as an integer and the registry as a decimal; compare integral
+    values, not text.
+caveats:
+  - >-
+    A missing or unmatched pointer is not the absence of a registry diagnosis; registry rows are
+    patient-scoped events.
+cites:
+  - internal-v2.magview-representation-context#cancer-registry-reference
+  - internal-v2.cancer-registry-context#registry-rows-are-events
+source_columns:
+  - internal-v2.magview_all_cohorts_pacs_v2_anon#empi_anon
+  - internal-v2.magview_all_cohorts_pacs_v2_anon#cancer_outcome_registry_id
+target_columns:
+  - internal-v2.registryembedpreprocessed_anon#empi_anon
+  - internal-v2.registryembedpreprocessed_anon#cancer_outcome_registry_id
