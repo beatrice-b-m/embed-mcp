@@ -9,7 +9,8 @@
 
 # The rules on physical joins between tables:
 #   - the source and target column lists have the same length;
-#   - paired columns have the same physical type;
+#   - paired columns have the same physical type, or types in one declared
+#     family (`compatible_types`);
 #   - a join claiming at least one target per source requires every source row
 #     to have the join columns;
 #   - a join claiming at most one target per source joins to a unique key of
@@ -35,6 +36,11 @@ joins:
     optional: complete
   hierarchy_field: join_type
   hierarchy_value: hierarchy
+  # Physical types that may be paired in a join. Values compare by value, so an
+  # integer column may join a decimal column that writes integral values.
+  # Without this setting, paired columns must have equal types.
+  compatible_types:
+    - [int8, int16, int64, double]
 
 # Candidate keys, which the join rules compare against; two keys on the same
 # columns may not disagree.

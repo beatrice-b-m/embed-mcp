@@ -36,6 +36,11 @@ class _Joins:
     contradicts: dict[str, str]
     hierarchy_field: str
     hierarchy_value: str
+    compatible_types: tuple[frozenset[str], ...]
+
+    def compatible(self, a: str, b: str) -> bool:
+        """Two physical types may be paired when equal or in one declared family."""
+        return a == b or any(a in family and b in family for family in self.compatible_types)
 
 
 @dataclass(frozen=True)
@@ -113,6 +118,7 @@ def load_rules(catalog: Catalog) -> Rules | None:
             contradicts=contradicts,
             hierarchy_field=hierarchy,
             hierarchy_value=names.value(kind, hierarchy, section, ("joins", "hierarchy_value")),
+            compatible_types=names.families(section, ("joins", "compatible_types")),
         )
     column_kind = column_type = path_kind = path_joins = None
     if "columns" in data:
@@ -151,6 +157,17 @@ class _Names:
         if not isinstance(value, list) or not all(isinstance(item, str) for item in value):
             raise _error(self.doc, path, f"`{path[-1]}` must be a list")
         return value
+
+    def families(self, section: dict[str, Any], path: tuple) -> tuple[frozenset[str], ...]:
+        """Optional lists of physical types; column types are free text, so only the shape is checked."""
+        if path[-1] not in section:
+            return ()
+        value = section[path[-1]]
+        if not isinstance(value, list) or not all(
+            isinstance(family, list) and family and all(isinstance(item, str) for item in family) for family in value
+        ):
+            raise _error(self.doc, path, f"`{path[-1]}` must be a list of lists of physical types")
+        return tuple(frozenset(family) for family in value)
 
     def mapping(self, section: dict[str, Any], path: tuple) -> dict[str, str]:
         value = section.get(path[-1])
@@ -250,8 +267,8 @@ class _Checker:
             if self.rules.column_type:
                 for a, b in zip(source, target):
                     type_a, type_b = self._type(a), self._type(b)
-                    if type_a and type_b and type_a != type_b:
-                        self._error(join, (spec.source_columns,), f"`{a}` is {type_a} but `{b}` is {type_b}; joined columns have the same physical type")
+                    if type_a and type_b and not spec.compatible(type_a, type_b):
+                        self._error(join, (spec.source_columns,), f"`{a}` is {type_a} but `{b}` is {type_b}; joined columns have the same physical type or types in one declared family")
             cardinality = join.data.get(spec.cardinality) if isinstance(join.data.get(spec.cardinality), dict) else {}
             completeness = join.data.get(spec.source_completeness)
             forward, backward = cardinality.get(spec.targets_per_source), cardinality.get(spec.sources_per_target)

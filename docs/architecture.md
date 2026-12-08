@@ -249,8 +249,8 @@ The engine keeps only rules the model cannot express:
 - **Owning-side links, acyclic chains, and symmetric links**, which span
   documents.
 - **Cross-document rules** (`embed_context/rules.py`) compare facts that live in
-  different documents: a join's column lists pair up with matching physical
-  types; its cardinality is backed by unique keys on the tables it joins; its
+  different documents: a join's column lists pair up with the same physical
+  type or types in one declared family; its cardinality is backed by unique keys on the tables it joins; its
   source completeness agrees with its cardinality and with keys on the same
   columns; hierarchy joins form no cycle; consecutive joins in a join path meet
   at the same table; and two keys on the same columns agree.
