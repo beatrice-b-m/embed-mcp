@@ -143,6 +143,8 @@ states for it.
   controlled values are in the result's legend.
 - Given a feature, only the columns' mappings to that feature, and only
   that feature's missing states, apply.
+- A column that maps to no feature is still a column: its interpretations,
+  if any, are its only meanings.
 - A value that is not itself a code of a code list is split when the list's
   `parsing` value is one that `codes.delimited_parsing` in `model/query.yaml`
   names, at the delimiter given there, and each part is looked up on its own,
@@ -249,8 +251,8 @@ The engine keeps only rules the model cannot express:
 - **Owning-side links, acyclic chains, and symmetric links**, which span
   documents.
 - **Cross-document rules** (`embed_context/rules.py`) compare facts that live in
-  different documents: a join's column lists pair up with matching physical
-  types; its cardinality is backed by unique keys on the tables it joins; its
+  different documents: a join's column lists pair up with the same physical
+  type or types in one declared family; its cardinality is backed by unique keys on the tables it joins; its
   source completeness agrees with its cardinality and with keys on the same
   columns; hierarchy joins form no cycle; consecutive joins in a join path meet
   at the same table; and two keys on the same columns agree.

@@ -103,6 +103,29 @@ class RuleTests(unittest.TestCase):
         self.table("p.a", id_type="string")
         self.assertBreaks("`p.b#parent_id` is int64 but `p.a#id` is string")
 
+    def test_paired_columns_of_equal_type_pass(self):
+        self.table("p.a", id_type="int64")
+        self.assertEqual(self.errors(), [])
+
+    def test_paired_columns_in_a_declared_type_family_pass(self):
+        self.table("p.a", id_type="double")
+        self.write("profile/p.b.yaml", TABLE.format(name="p.b", uniqueness="unique", id_type="int64").replace(
+            "parent_id: {type: int64", "parent_id: {type: int8"))
+        self.assertEqual(self.errors(), [])
+
+    def test_paired_columns_across_undeclared_types_break(self):
+        self.table("p.a", id_type="string")
+        self.assertBreaks("same physical type or types in one declared family")
+
+    def test_without_declared_families_differing_types_break(self):
+        path = self.root / "model" / "rules.yaml"
+        text = path.read_text()
+        self.assertIn("compatible_types:", text)
+        path.write_text(text.replace("  compatible_types:\n    - [int8, int16, int64, double]\n", ""))
+        self.assertNotIn("- [int8", path.read_text())
+        self.table("p.a", id_type="double")
+        self.assertBreaks("`p.b#parent_id` is int64 but `p.a#id` is double")
+
     def test_column_lists_have_the_same_length(self):
         self.join("p.join.b-a", source="p.b#parent_id, p.b#id", target="p.a#id")
         self.assertBreaks("2 source columns but 1 target columns")

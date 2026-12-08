@@ -242,8 +242,10 @@ link targets that exist and have an allowed kind, entries that resolve, links
 written only from their owning side, acyclic link chains, file names that are
 valid IDs, and the module scope rule. It also runs the cross-document rules on
 joins, keys, and join paths that `model/rules.yaml` configures, for example
-that a join claiming at most one target per source joins to a unique key (see
-[Architecture](architecture.md#what-stays-in-code)).
+that a join claiming at most one target per source joins to a unique key, and
+that paired join columns have the same physical type or types in one declared
+family (`joins.compatible_types`, such as integer and decimal types that
+compare by value). See [Architecture](architecture.md#what-stays-in-code).
 
 Findings are errors, which stop the catalog from loading cleanly, or warnings,
 which do not. `check` exits 1 when there are errors.
