@@ -15,13 +15,12 @@ search_terms:
   - registry coverage end
 caveats:
   - >-
-    The table is described here but not yet physically bound; binding needs its complete
-    column inventory.
-  - >-
     Registry dates are not always reliable; analyses should keep the date source on every
     event.
 topics: [topic.pathology, topic.temporal, topic.workflow]
 about:
+  - internal-v2.registryembedpreprocessed_anon
+  - internal-v2.registry_tumor_record
   - internal-v2.technical.cancer_registry_record_identifier
   - pathology.severity
   - aggregation.pathology-severity-to-patient
@@ -39,6 +38,28 @@ claims:
     sources:
       - internal-v2.cohort-labeling-maintainer-confirmation
       - internal-v2.magview-maintainer-clarifications
+  registry-row-grain:
+    statement: >-
+      Each registry row is one tumor record, identified within the patient by
+      (empi_anon, TUMOR_RECORD_NUMBER).
+    status: verified
+    caveats:
+      - The tumor-record number is not durable across registry extractions.
+    sources:
+      - internal-v2.registry-source-observation
+  registry-code-forms:
+    statement: >-
+      Primary site is an ICD-O-3 breast topography code written without the dot; histology is
+      an integer ICD-O-3 morphology code and behavior is 2 (in situ) or 3 (malignant); laterality,
+      vital status, and treatment summaries are NAACCR item codes, several parsed as decimals.
+    status: unverified
+    caveats:
+      - >-
+        Represented values agree with the NAACCR item codes; that every item follows the standard
+        is not confirmed.
+    sources:
+      - internal-v2.registry-source-observation
+      - internal-v2.naaccr-data-standard
   registry-diagnosis-date:
     statement: >-
       The registry diagnosis date is day-precise unless DATE_OF_DIAGNOSIS_MISSING_DATE_PART is

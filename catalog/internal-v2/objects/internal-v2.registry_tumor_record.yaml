@@ -1,0 +1,24 @@
+kind: clinical_object
+label: Registry tumor record
+definition: >-
+  One primary cancer of one patient as abstracted by the Georgia cancer registry, with its
+  diagnosis date, site, histology and behavior, laterality, stage, receptors, first-course
+  treatment summary, and vital status at last contact.
+grain: one registry tumor record of one patient
+search_terms:
+  - cancer registry record
+  - registry tumor
+  - registry diagnosis
+  - Georgia cancer registry
+  - tumor record number
+caveats:
+  - >-
+    A registry abstract, not a pathology report or the MagView pathology severity group; it may
+    describe a diagnosis made outside Emory.
+  - >-
+    Its treatment, vital-status, and last-contact content is downstream of diagnosis and is not
+    available at an earlier imaging time.
+topics: [topic.pathology, topic.temporal, topic.workflow]
+cites:
+  - internal-v2.cancer-registry-context#registry-rows-are-events
+  - internal-v2.cancer-registry-context#registry-row-grain

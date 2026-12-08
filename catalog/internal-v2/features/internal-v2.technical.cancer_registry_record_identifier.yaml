@@ -14,9 +14,7 @@ caveats:
   - >-
     It is not itself a cancer diagnosis, cancer outcome, or proof that diagnosis occurred at
     Emory.
-  - >-
-    The referenced registry table is described in internal-v2.cancer-registry-context but not
-    yet physically bound.
+  - The referenced registry table is internal-v2.registryembedpreprocessed_anon.
   - >-
     Many registry rows carry no MagView pointer; they remain patient-scoped cancer events, and a
     missing pointer must not gate outcome ascertainment.

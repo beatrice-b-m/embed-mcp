@@ -1,0 +1,28 @@
+kind: relationship
+label: Patient has registry tumor record
+relationship_type: hierarchy
+definition: >-
+  Patient ownership of each registry tumor record through the internal longitudinal patient
+  identity.
+cardinality:
+  targets_per_source: zero_or_more
+  sources_per_target: exactly_one
+optionality:
+  source: optional
+  target: required
+attribution_limitations:
+  - >-
+    Ownership does not attribute the tumor record to any imaging exam, finding, or procedure; the
+    MagView pointer is the only represented route to imaging rows.
+temporal_qualification: >-
+  The relationship is longitudinal patient ownership; registry dates carry their own precision
+  and source qualifications.
+search_terms: [patient registry tumor, patient cancer registry]
+caveats:
+  - Registry coverage ends at the extraction's coverage end and arrives with a reporting lag.
+source_object: patient
+target_object: internal-v2.registry_tumor_record
+topics: [topic.identity, topic.pathology, topic.temporal]
+cites:
+  - internal-v2.cancer-registry-context#registry-rows-are-events
+  - internal-v2.cancer-registry-context#registry-coverage-and-lag

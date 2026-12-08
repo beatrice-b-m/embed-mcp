@@ -1,0 +1,20 @@
+kind: join
+join_type: reference
+source_completeness: required
+cardinality:
+  targets_per_source: zero_or_more
+  sources_per_target: zero_or_more
+evidence: [maintainer_confirmed, observed_source_values]
+hazards:
+  - >-
+    Repeated wide MagView rows multiply each registry row; physical multiplicity is not clinical
+    multiplicity.
+caveats:
+  - The tables share the anonymized patient namespace; cross-table match coverage is not established.
+cites:
+  - internal-v2.cancer-registry-context#registry-rows-are-events
+relationships:
+  - internal-v2.clinical.patient-registry-tumor-record
+source_columns:
+  - internal-v2.magview_all_cohorts_pacs_v2_anon#empi_anon
+target_columns: [internal-v2.registryembedpreprocessed_anon#empi_anon]
