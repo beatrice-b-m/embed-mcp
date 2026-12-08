@@ -1293,6 +1293,10 @@ columns:
   stage:
     type: string
     nullable: true
+    caveats:
+      - >-
+        Represented values are stage-group tokens such as 1A or 3C rather than free text; their
+        edition and clinical or pathologic basis are not documented.
     maps:
       - {id: internal-v2.pathology.tnm_stage_comment, mapping: direct}
   loc:
