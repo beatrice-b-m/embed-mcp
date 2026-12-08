@@ -97,6 +97,9 @@ objects:
       - >-
         Patient-level attributes repeat across wide rows and may change or disagree; any
         latest-value use requires an explicit as-of time.
+      - >-
+        empi_anon anonymizes an enterprise patient identifier that merges the site-level medical
+        record numbers of the contributing hospitals into one patient identity.
     object: patient
     cites:
       - internal-v2.magview-representation-context#wide-association-grain

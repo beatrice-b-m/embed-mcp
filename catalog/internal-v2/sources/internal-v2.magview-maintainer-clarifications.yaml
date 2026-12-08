@@ -38,3 +38,6 @@ notes:
   - >-
     States that MagView ethnic is a self-reported race code whose code dictionary is not located,
     and that the meaning of dstatus is unknown.
+  - >-
+    States that empi_anon anonymizes an enterprise patient identifier that merges the site-level
+    medical record numbers of the contributing hospitals into one patient identity.
