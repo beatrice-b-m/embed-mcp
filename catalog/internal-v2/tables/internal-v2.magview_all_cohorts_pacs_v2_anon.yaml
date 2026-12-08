@@ -1943,6 +1943,21 @@ columns:
   open_data_flag:
     type: string
     nullable: true
+    maps:
+      - {id: internal-v2.patient.open_data_release_membership, mapping: direct}
+    interpretations:
+      Y:
+        representation: Y
+        meaning: Patient is included in the public EMBED Open Data release
+        status: verified
+        cites:
+          - internal-v2.magview-representation-context#open-data-membership
+      N:
+        representation: N
+        meaning: Patient is not included in the public EMBED Open Data release
+        status: verified
+        cites:
+          - internal-v2.magview-representation-context#open-data-membership
   version:
     type: int8
     nullable: true

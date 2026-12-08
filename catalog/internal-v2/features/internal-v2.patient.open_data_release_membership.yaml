@@ -1,0 +1,14 @@
+kind: feature
+label: Open Data release membership
+definition: >-
+  Whether the patient is included in the public credentialed-access EMBED Open Data release
+  (EMBED V1 cohorts 1 and 2).
+value_type: flag
+evidence: [maintainer_confirmed, observed_source_values]
+search_terms: [open data flag, open data release, public EMBED release, credentialed access]
+caveats:
+  - Release membership is a data-distribution fact, not a clinical or cohort-selection attribute.
+topics: [topic.workflow]
+cites:
+  - internal-v2.magview-representation-context#open-data-membership
+objects: [patient]
