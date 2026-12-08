@@ -780,13 +780,16 @@ columns:
   mdelayed.1:
     type: string
     nullable: true
+    caveats:
+      - >-
+        A second source column headed mdelayed; wherever both are populated it equals mdelayed,
+        and it is never populated without mdelayed.
     maps:
-      - id: mri.delayed_kinetics_secondary
-        mapping: unresolved
+      - id: mri.delayed_kinetics
+        mapping: derived
+        vocabulary: internal-v2.codes.mri-delayed-kinetics
         notes:
-          - >-
-            The comparison dictionaries do not establish the role of this secondary
-            delayed-kinetics occurrence.
+          - A sparser duplicate of mdelayed; it adds no second kinetics observation.
   secondaryfindings:
     type: string
     nullable: true
@@ -797,6 +800,13 @@ columns:
   ethnic:
     type: int16
     nullable: true
+    caveats:
+      - >-
+        A self-reported race code despite its name; its code dictionary is not available, so codes
+        cannot be decoded.
+      - Distinct from the text race and ethnicity columns; do not reconcile them by code.
+    maps:
+      - {id: demographics.race, mapping: direct}
   livebirths:
     type: int8
     nullable: true
@@ -823,6 +833,10 @@ columns:
   modality:
     type: string
     nullable: true
+    caveats:
+      - >-
+        Mixes full modality words, single-letter codes, and comma lists of both; it is not one
+        code list.
   dt_final_anon:
     type: timestamp[ns]
     nullable: true
@@ -1701,6 +1715,8 @@ columns:
   dstatus:
     type: string
     nullable: true
+    caveats:
+      - Meaning unknown to the maintainers; do not interpret its codes.
   height:
     type: int16
     nullable: true

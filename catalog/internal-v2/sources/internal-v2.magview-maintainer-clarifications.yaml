@@ -35,3 +35,6 @@ notes:
   - >-
     Confirms that open_data_flag marks patients included in the public credentialed-access EMBED
     Open Data release, which comprises EMBED V1 cohorts 1 and 2.
+  - >-
+    States that MagView ethnic is a self-reported race code whose code dictionary is not located,
+    and that the meaning of dstatus is unknown.
