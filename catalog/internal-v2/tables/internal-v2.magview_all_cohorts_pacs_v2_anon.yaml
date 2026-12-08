@@ -97,6 +97,9 @@ objects:
       - >-
         Patient-level attributes repeat across wide rows and may change or disagree; any
         latest-value use requires an explicit as-of time.
+      - >-
+        empi_anon anonymizes an enterprise patient identifier that merges the site-level medical
+        record numbers of the contributing hospitals into one patient identity.
     object: patient
     cites:
       - internal-v2.magview-representation-context#wide-association-grain
@@ -459,6 +462,14 @@ columns:
             finding.
         cites:
           - internal-v2.magview-representation-context#synthetic-contralateral-negative-finding
+      "0":
+        representation: "0"
+        meaning: Unresolved finding number; probably not a valid finding number
+        status: unresolved
+        caveats:
+          - Do not treat 0 as a finding or as the synthetic contralateral finding -9.
+        cites:
+          - internal-v2.magview-coded-values-context#unlisted-source-codes
   asses:
     type: string
     nullable: true
@@ -720,6 +731,14 @@ columns:
           - Do not treat this source string as a validated count.
         cites:
           - internal-v2.magview-coded-values-context#numeric-exceptions
+      "0":
+        representation: "0"
+        represented_values: ["0", "0.0"]
+        meaning: Often written when no value was entered, but a true zero is plausible here
+        status: unresolved
+        cites:
+          - internal-v2.magview-coded-values-context#numeric-zero-pattern
+          - internal-v2.magview-coded-values-context#numeric-zero-fill
   otherfind:
     type: string
     nullable: true
@@ -764,13 +783,16 @@ columns:
   mdelayed.1:
     type: string
     nullable: true
+    caveats:
+      - >-
+        A second source column headed mdelayed; wherever both are populated it equals mdelayed,
+        and it is never populated without mdelayed.
     maps:
-      - id: mri.delayed_kinetics_secondary
-        mapping: unresolved
+      - id: mri.delayed_kinetics
+        mapping: derived
+        vocabulary: internal-v2.codes.mri-delayed-kinetics
         notes:
-          - >-
-            The comparison dictionaries do not establish the role of this secondary
-            delayed-kinetics occurrence.
+          - A sparser duplicate of mdelayed; it adds no second kinetics observation.
   secondaryfindings:
     type: string
     nullable: true
@@ -781,6 +803,13 @@ columns:
   ethnic:
     type: int16
     nullable: true
+    caveats:
+      - >-
+        A self-reported race code despite its name; its code dictionary is not available, so codes
+        cannot be decoded.
+      - Distinct from the text race and ethnicity columns; do not reconcile them by code.
+    maps:
+      - {id: demographics.race, mapping: direct}
   livebirths:
     type: int8
     nullable: true
@@ -807,6 +836,10 @@ columns:
   modality:
     type: string
     nullable: true
+    caveats:
+      - >-
+        Mixes full modality words, single-letter codes, and comma lists of both; it is not one
+        code list.
   dt_final_anon:
     type: timestamp[ns]
     nullable: true
@@ -849,6 +882,13 @@ columns:
         status: unresolved
         cites:
           - internal-v2.magview-coded-values-context#numeric-exceptions
+      "0":
+        representation: "0"
+        meaning: Often written when no value was entered, but a true zero is plausible here
+        status: unresolved
+        cites:
+          - internal-v2.magview-coded-values-context#numeric-zero-pattern
+          - internal-v2.magview-coded-values-context#numeric-zero-fill
   stable:
     type: int8
     nullable: true
@@ -1033,6 +1073,8 @@ columns:
         status: unresolved
         cites:
           - internal-v2.magview-coded-values-context#numeric-exceptions
+          - internal-v2.magview-coded-values-context#numeric-zero-pattern
+          - internal-v2.magview-coded-values-context#numeric-zero-fill
   mbpe_level:
     type: string
     nullable: true
@@ -1254,6 +1296,10 @@ columns:
   stage:
     type: string
     nullable: true
+    caveats:
+      - >-
+        Represented values are stage-group tokens such as 1A or 3C rather than free text; their
+        edition and clinical or pathologic basis are not documented.
     maps:
       - {id: internal-v2.pathology.tnm_stage_comment, mapping: direct}
   loc:
@@ -1278,6 +1324,7 @@ columns:
     interpretations:
       "-2":
         representation: "-2"
+        represented_values: ["-2", "-2.0"]
         meaning: >-
           Unresolved exceptional source representation; not a validated physical measurement
         status: unresolved
@@ -1295,22 +1342,62 @@ columns:
     nullable: true
     maps:
       - {id: internal-v2.pathology.focus_count, mapping: direct}
+    interpretations:
+      "0":
+        representation: "0"
+        meaning: Probably written when no value was entered; the column holds no other value
+        status: unverified
+        cites:
+          - internal-v2.magview-coded-values-context#numeric-zero-pattern
+          - internal-v2.magview-coded-values-context#numeric-zero-fill
   specsize:
     type: int16
     nullable: true
     maps:
       - {id: internal-v2.pathology.specimen_size, mapping: direct}
+    interpretations:
+      "0":
+        representation: "0"
+        meaning: Probably written when no value was entered; a true zero cannot be told apart
+        status: unverified
+        cites:
+          - internal-v2.magview-coded-values-context#numeric-zero-pattern
+          - internal-v2.magview-coded-values-context#numeric-zero-fill
   specsize2:
     type: int16
     nullable: true
+    interpretations:
+      "0":
+        representation: "0"
+        meaning: Probably written when no value was entered; a true zero cannot be told apart
+        status: unverified
+        cites:
+          - internal-v2.magview-coded-values-context#numeric-zero-pattern
+          - internal-v2.magview-coded-values-context#numeric-zero-fill
   specsize3:
     type: int16
     nullable: true
+    interpretations:
+      "0":
+        representation: "0"
+        meaning: Probably written when no value was entered; a true zero cannot be told apart
+        status: unverified
+        cites:
+          - internal-v2.magview-coded-values-context#numeric-zero-pattern
+          - internal-v2.magview-coded-values-context#numeric-zero-fill
   dcissize:
     type: int16
     nullable: true
     maps:
       - {id: internal-v2.pathology.dcis_size, mapping: direct}
+    interpretations:
+      "0":
+        representation: "0"
+        meaning: Probably written when no value was entered; a true zero cannot be told apart
+        status: unverified
+        cites:
+          - internal-v2.magview-coded-values-context#numeric-zero-pattern
+          - internal-v2.magview-coded-values-context#numeric-zero-fill
   invsize:
     type: int16
     nullable: true
@@ -1338,6 +1425,13 @@ columns:
         status: unresolved
         cites:
           - internal-v2.magview-coded-values-context#numeric-exceptions
+      "0":
+        representation: "0"
+        meaning: Written when no value was entered; not a measured zero
+        status: verified
+        cites:
+          - internal-v2.magview-coded-values-context#numeric-zero-pattern
+          - internal-v2.magview-coded-values-context#numeric-zero-fill
   superior:
     type: int16
     nullable: true
@@ -1353,6 +1447,13 @@ columns:
         status: unresolved
         cites:
           - internal-v2.magview-coded-values-context#numeric-exceptions
+      "0":
+        representation: "0"
+        meaning: Probably written when no value was entered; a true zero cannot be told apart
+        status: unverified
+        cites:
+          - internal-v2.magview-coded-values-context#numeric-zero-pattern
+          - internal-v2.magview-coded-values-context#numeric-zero-fill
   inferior:
     type: double
     nullable: true
@@ -1360,6 +1461,15 @@ columns:
       - id: internal-v2.pathology.specimen_margin_distance
         mapping: direct
         direction: inferior
+    interpretations:
+      "0":
+        representation: "0"
+        represented_values: ["0", "0.0"]
+        meaning: Probably written when no value was entered; a true zero cannot be told apart
+        status: unverified
+        cites:
+          - internal-v2.magview-coded-values-context#numeric-zero-pattern
+          - internal-v2.magview-coded-values-context#numeric-zero-fill
   anterior:
     type: double
     nullable: true
@@ -1367,6 +1477,15 @@ columns:
       - id: internal-v2.pathology.specimen_margin_distance
         mapping: direct
         direction: anterior
+    interpretations:
+      "0":
+        representation: "0"
+        represented_values: ["0", "0.0"]
+        meaning: Probably written when no value was entered; a true zero cannot be told apart
+        status: unverified
+        cites:
+          - internal-v2.magview-coded-values-context#numeric-zero-pattern
+          - internal-v2.magview-coded-values-context#numeric-zero-fill
   posterior:
     type: double
     nullable: true
@@ -1377,16 +1496,33 @@ columns:
     interpretations:
       "-1":
         representation: "-1"
+        represented_values: ["-1", "-1.0"]
         meaning: >-
           Unresolved exceptional source representation; not a validated physical measurement
         status: unresolved
         cites:
           - internal-v2.magview-coded-values-context#numeric-exceptions
+      "0":
+        representation: "0"
+        represented_values: ["0", "0.0"]
+        meaning: Probably written when no value was entered; a true zero cannot be told apart
+        status: unverified
+        cites:
+          - internal-v2.magview-coded-values-context#numeric-zero-pattern
+          - internal-v2.magview-coded-values-context#numeric-zero-fill
   medial:
     type: int16
     nullable: true
     maps:
       - {id: internal-v2.pathology.specimen_margin_distance, mapping: direct, direction: medial}
+    interpretations:
+      "0":
+        representation: "0"
+        meaning: Probably written when no value was entered; a true zero cannot be told apart
+        status: unverified
+        cites:
+          - internal-v2.magview-coded-values-context#numeric-zero-pattern
+          - internal-v2.magview-coded-values-context#numeric-zero-fill
   lateral:
     type: double
     nullable: true
@@ -1394,6 +1530,15 @@ columns:
       - id: internal-v2.pathology.specimen_margin_distance
         mapping: direct
         direction: lateral
+    interpretations:
+      "0":
+        representation: "0"
+        represented_values: ["0", "0.0"]
+        meaning: Probably written when no value was entered; a true zero cannot be told apart
+        status: unverified
+        cites:
+          - internal-v2.magview-coded-values-context#numeric-zero-pattern
+          - internal-v2.magview-coded-values-context#numeric-zero-fill
   specinteg:
     type: string
     nullable: true
@@ -1413,6 +1558,14 @@ columns:
     nullable: true
     maps:
       - {id: internal-v2.pathology.specimen_number, mapping: direct}
+    interpretations:
+      "0":
+        representation: "0"
+        meaning: Probably written when no value was entered; the column holds no other value
+        status: unverified
+        cites:
+          - internal-v2.magview-coded-values-context#numeric-zero-pattern
+          - internal-v2.magview-coded-values-context#numeric-zero-fill
   specembed:
     type: string
     nullable: true
@@ -1472,36 +1625,93 @@ columns:
     nullable: true
     maps:
       - {id: internal-v2.pathology.sentinel_nodes_removed, mapping: direct}
+    interpretations:
+      "0":
+        representation: "0"
+        meaning: Often written when no value was entered, but a true zero is plausible here
+        status: unresolved
+        cites:
+          - internal-v2.magview-coded-values-context#numeric-zero-pattern
+          - internal-v2.magview-coded-values-context#numeric-zero-fill
   node_rem:
     type: int16
     nullable: true
     maps:
       - {id: internal-v2.pathology.nodes_removed, mapping: direct}
+    interpretations:
+      "0":
+        representation: "0"
+        meaning: Often written when no value was entered, but a true zero is plausible here
+        status: unresolved
+        cites:
+          - internal-v2.magview-coded-values-context#numeric-zero-pattern
+          - internal-v2.magview-coded-values-context#numeric-zero-fill
   node_pos:
     type: int16
     nullable: true
     maps:
       - {id: internal-v2.pathology.nodes_positive, mapping: direct}
+    interpretations:
+      "0":
+        representation: "0"
+        meaning: Written when no value was entered; not a measured zero
+        status: verified
+        cites:
+          - internal-v2.magview-coded-values-context#numeric-zero-pattern
+          - internal-v2.magview-coded-values-context#numeric-zero-fill
   macrometa:
     type: int16
     nullable: true
     maps:
       - {id: internal-v2.pathology.macrometastasis_count, mapping: direct}
+    interpretations:
+      "0":
+        representation: "0"
+        meaning: Probably written when no value was entered; a true zero cannot be told apart
+        status: unverified
+        cites:
+          - internal-v2.magview-coded-values-context#numeric-zero-pattern
+          - internal-v2.magview-coded-values-context#numeric-zero-fill
   micrometa:
     type: int16
     nullable: true
     maps:
       - {id: internal-v2.pathology.micrometastasis_count, mapping: direct}
+    interpretations:
+      "0":
+        representation: "0"
+        meaning: Probably written when no value was entered; a true zero cannot be told apart
+        status: unverified
+        cites:
+          - internal-v2.magview-coded-values-context#numeric-zero-pattern
+          - internal-v2.magview-coded-values-context#numeric-zero-fill
   isocell:
     type: int8
     nullable: true
     maps:
       - {id: internal-v2.pathology.isolated_cell_count, mapping: direct}
+    interpretations:
+      "0":
+        representation: "0"
+        meaning: Probably written when no value was entered; a true zero cannot be told apart
+        status: unverified
+        cites:
+          - internal-v2.magview-coded-values-context#numeric-zero-pattern
+          - internal-v2.magview-coded-values-context#numeric-zero-fill
   largedp:
     type: double
     nullable: true
     maps:
       - {id: internal-v2.pathology.largest_deposit_size, mapping: direct}
+    interpretations:
+      "0":
+        representation: "0"
+        represented_values: ["0", "0.0"]
+        meaning: Probably written when no value was entered; a true zero cannot be told apart
+        status: unverified
+        cites:
+          - internal-v2.magview-coded-values-context#numeric-zero-pattern
+          - internal-v2.magview-coded-values-context#numeric-zero-fill
   eic:
     type: string
     nullable: true
@@ -1512,6 +1722,8 @@ columns:
   dstatus:
     type: string
     nullable: true
+    caveats:
+      - Meaning unknown to the maintainers; do not interpret its codes.
   height:
     type: int16
     nullable: true
@@ -1525,6 +1737,14 @@ columns:
         mapping: direct
         notes:
           - Cite internal-v2.magview-coded-values-context#intake-body-measures.
+    interpretations:
+      "0":
+        representation: "0"
+        meaning: Probably the represented form of a missing height; not a measurement
+        status: unverified
+        cites:
+          - internal-v2.magview-coded-values-context#numeric-zero-pattern
+          - internal-v2.magview-coded-values-context#numeric-zero-fill
   weight:
     type: int16
     nullable: true
@@ -1543,6 +1763,23 @@ columns:
     nullable: true
     maps:
       - {id: demographics.gender_description, mapping: direct}
+    interpretations:
+      Unknown:
+        representation: Unknown
+        meaning: Recorded missing state; the value is unknown
+        status: verified
+        caveats:
+          - Distinct from other recorded missing states and from null; keep as written.
+        cites:
+          - internal-v2.magview-coded-values-context#demographic-missing-states
+      Not Recorded:
+        representation: Not Recorded
+        meaning: Recorded missing state; no value was recorded
+        status: verified
+        caveats:
+          - Distinct from Unknown and from null; keep as written.
+        cites:
+          - internal-v2.magview-coded-values-context#demographic-missing-states
   race:
     type: string
     nullable: true
@@ -1552,6 +1789,15 @@ columns:
         Cite internal-v2.magview-coded-values-context#self-reported-race-ethnicity.
     maps:
       - {id: demographics.race, mapping: direct}
+    interpretations:
+      Unknown:
+        representation: Unknown
+        meaning: Recorded missing state; the value is unknown
+        status: verified
+        caveats:
+          - Distinct from other recorded missing states and from null; keep as written.
+        cites:
+          - internal-v2.magview-coded-values-context#demographic-missing-states
   ethnicity:
     type: string
     nullable: true
@@ -1561,11 +1807,37 @@ columns:
         Cite internal-v2.magview-coded-values-context#self-reported-race-ethnicity.
     maps:
       - {id: demographics.ethnicity, mapping: direct}
+    interpretations:
+      Unknown:
+        representation: Unknown
+        meaning: Recorded missing state; the value is unknown
+        status: verified
+        caveats:
+          - Distinct from other recorded missing states and from null; keep as written.
+        cites:
+          - internal-v2.magview-coded-values-context#demographic-missing-states
   patient_language:
     type: string
     nullable: true
     maps:
       - {id: demographics.language, mapping: direct}
+    interpretations:
+      Unknown:
+        representation: Unknown
+        meaning: Recorded missing state; the value is unknown
+        status: verified
+        caveats:
+          - Distinct from other recorded missing states and from null; keep as written.
+        cites:
+          - internal-v2.magview-coded-values-context#demographic-missing-states
+      Decline to Answer:
+        representation: Decline to Answer
+        meaning: Recorded missing state; the patient declined to state a language
+        status: reconciled
+        caveats:
+          - Distinct from Unknown and from null; keep as written.
+        cites:
+          - internal-v2.magview-coded-values-context#demographic-missing-states
   PATIENT_BIRTH_DT_anon:
     type: timestamp[ns]
     nullable: true
@@ -1694,6 +1966,21 @@ columns:
   open_data_flag:
     type: string
     nullable: true
+    maps:
+      - {id: internal-v2.patient.open_data_release_membership, mapping: direct}
+    interpretations:
+      Y:
+        representation: Y
+        meaning: Patient is included in the public EMBED Open Data release
+        status: verified
+        cites:
+          - internal-v2.magview-representation-context#open-data-membership
+      N:
+        representation: N
+        meaning: Patient is not included in the public EMBED Open Data release
+        status: verified
+        cites:
+          - internal-v2.magview-representation-context#open-data-membership
   version:
     type: int8
     nullable: true

@@ -160,6 +160,15 @@ claims:
     sources:
       - internal-v2.magview-maintainer-clarifications
       - internal-v2.magview-grain-observation
+  open-data-membership:
+    statement: >-
+      The MagView open_data_flag marks, with Y or N, whether the patient is included in the
+      public credentialed-access EMBED Open Data release (EMBED V1 cohorts 1 and 2); the value is
+      constant within a patient.
+    status: verified
+    sources:
+      - internal-v2.magview-maintainer-clarifications
+      - internal-v2.magview-coded-value-observation
   exam-attribute-inconsistency:
     statement: >-
       Every exam-level field is invariant across repeated rows for one accession; disagreements
