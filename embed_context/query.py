@@ -625,8 +625,10 @@ def lookup_code(catalog: Catalog, address: str, value: str, config: QueryConfig 
     if names.get("code_field") in catalog.model.kinds[node.kind].fields:
         vocabularies.append((node, None, None))
     else:
-        if any(link.spec.name == feature_link for link in catalog.outgoing(node.address)):
-            columns = [node]  # a column
+        if names.get("interpretation_field") in catalog.model.kinds[node.kind].fields or any(
+            link.spec.name == feature_link for link in catalog.outgoing(node.address)
+        ):
+            columns = [node]  # a column, mapped or not
         else:
             sources = [link.source for link in catalog.incoming(node.address) if link.spec.name == feature_link]
             columns = [catalog.nodes[source] for source in dict.fromkeys(sources)]

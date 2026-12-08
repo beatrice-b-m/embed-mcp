@@ -143,6 +143,8 @@ states for it.
   controlled values are in the result's legend.
 - Given a feature, only the columns' mappings to that feature, and only
   that feature's missing states, apply.
+- A column that maps to no feature is still a column: its interpretations,
+  if any, are its only meanings.
 - A value that is not itself a code of a code list is split when the list's
   `parsing` value is one that `codes.delimited_parsing` in `model/query.yaml`
   names, at the delimiter given there, and each part is looked up on its own,

@@ -222,6 +222,12 @@ class FixtureCodeLookupTests(CatalogTestCase):
                 records:
                   - {id: measure.color, status: open, list: list.colors, when_cell: kind_of, when_value: C}
                   - {id: measure.shape, status: open, list: list.shapes, when_cell: kind_of, when_value: S}
+              unrecorded:
+                readings:
+                  zero:
+                    representation: "0"
+                    meaning: left blank
+                    status: open
             """)
 
     def lookup(self, address, value):
@@ -256,6 +262,11 @@ class FixtureCodeLookupTests(CatalogTestCase):
         self.assertEqual(result["interpretations"], [])
         self.assertEqual([i["id"] for i in result["other_interpretations"]], ["sheet#value/x", "sheet#value/yes-or-no", "sheet#value/described"])
         self.assertNotIn("other_interpretations", self.lookup("list.colors", "Q"))
+
+    def test_a_column_that_records_no_feature_still_reads_its_interpretations(self):
+        result = self.lookup("sheet#unrecorded", "0")
+        self.assertEqual([(i["id"], i["match"]) for i in result["interpretations"]], [("sheet#unrecorded/zero", "exact")])
+        self.assertEqual(result["codes"], [])
 
     def test_a_feature_leaves_out_interpretations_of_other_features(self):
         self.assertEqual([i["id"] for i in self.lookup("measure.color", "Q")["other_interpretations"]], ["sheet#value/x", "sheet#value/described"])
