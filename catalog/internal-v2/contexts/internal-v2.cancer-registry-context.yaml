@@ -41,13 +41,30 @@ claims:
       - internal-v2.magview-maintainer-clarifications
   registry-diagnosis-date:
     statement: >-
-      The registry diagnosis date is day-precise but may record the cancer surgery date rather
-      than an earlier positive biopsy, so it can fall after the first pathology evidence.
+      The registry diagnosis date is day-precise unless DATE_OF_DIAGNOSIS_MISSING_DATE_PART is
+      set, and may record the cancer surgery date rather than an earlier positive biopsy, so it
+      can fall after the first pathology evidence.
     status: verified
     caveats:
       - It is not a universal diagnosis date and does not fill a missing pathology date.
     sources:
       - internal-v2.cohort-labeling-maintainer-confirmation
+  registry-missing-date-part:
+    statement: >-
+      Each registry date has a companion *_MISSING_DATE_PART flag: M when the source month was
+      missing, D when the source day was missing (also when both were), blank or null when none
+      was.
+      A missing diagnosis-date month or day is set to 1; a missing treatment or last-contact
+      month or day is copied from the diagnosis date.
+    status: verified
+    caveats:
+      - >-
+        A flagged date is precise only to the month, or only to the year when the month was
+        missing too; a flagged treatment date can equal the diagnosis date by construction.
+      - Do not order same-month registry events, or registry events against exams, by a flagged date.
+    sources:
+      - internal-v2.registry-preprocessing-record
+      - internal-v2.registry-source-observation
   registry-coverage-and-lag:
     statement: >-
       Registry rows arrive with a reporting lag of unknown length, and each extraction has its
@@ -75,17 +92,57 @@ claims:
       - internal-v2.cohort-labeling-maintainer-confirmation
   registry-receptors:
     statement: >-
-      Registry ER and PR codes are 0 negative, 1 positive, 7 test ordered with the result
-      unavailable, and 9 undocumented or unavailable. HER2 uses the same codes except that 0
-      means negative or equivocal; HER2 also carries 30, observed with no known meaning.
+      Registry ER, PR, and HER2 codes are 0 negative, 1 positive, 7 test ordered with the result
+      unavailable, and 9 undocumented or unavailable.
+      HER2 0 also covers equivocal on rows copied from the 2018 summary field.
+      All three columns can carry 30, an unrecoded collaborative-stage value with no known meaning.
     status: verified
     caveats:
-      - HER2 code 30 is unresolved.
+      - Code 30 is unresolved and is not on this scale.
       - >-
         Receptors describe the registry tumor record; they are outcome annotations, not
         index-time inputs.
     sources:
       - internal-v2.cohort-labeling-maintainer-confirmation
+      - internal-v2.registry-preprocessing-record
+      - internal-v2.registry-source-observation
+  registry-receptor-derivation:
+    statement: >-
+      ESTROGEN_RECEPTOR, PROGESTERONE_RECEPTOR, and HER2 copy the 2018 summary field
+      (ESTROGEN_RECEPTOR_SUMMARY, PROGESTERONE_RECEPTOR_SUMMARY, HER2_OVERALL_SUMMARY) where it is
+      present; otherwise they take the collaborative-stage site-specific factor
+      (CS_SITE_SPECIFIC_FACTOR1_ER, 2_PR, 15_HER2) recoded 010 to 1, 020 to 0, 997 to 7, and 988,
+      996, 998, or 999 to 9, with any other factor value, such as 030, carried through unchanged.
+    status: verified
+    caveats:
+      - The derived code does not record which source it came from; the source fields remain in the table.
+    sources:
+      - internal-v2.registry-preprocessing-record
+      - internal-v2.registry-source-observation
+  registry-stage-columns:
+    statement: >-
+      STAGE_GRP is the AJCC 7th edition derived stage group, converted from its numeric storage
+      code to text, where present, and otherwise the derived EOD 2018 stage group.
+      T_Stage, N_Stage, and M_Stage are not recorded TNM categories: they are an approximate
+      lookup from the stage group listing the categories it allows, such as T0/T1/T2 with N0/N1
+      for 2A, and add no information to it.
+      Stage groups 88, 90, and 99 give NA, Occult, and Unknown in all three.
+    status: verified
+    caveats:
+      - >-
+        Do not read a slash-joined or ranged value as several tumors, a clinical and pathologic
+        pair, or the tumor's own T, N, or M category.
+      - >-
+        The lookup is approximate and covers only some stage groups; a group outside it gives
+        null T, N, and M.
+      - >-
+        The two stage sources differ by edition and staging system; STAGE_GRP does not record
+        which one it came from, though DERIVED_AJCC_7_STAGE_GRP and DERIVED_EOD_2018_STAGE_GROUP
+        remain in the table.
+    sources:
+      - internal-v2.registry-preprocessing-record
+      - internal-v2.registry-source-observation
+      - internal-v2.naaccr-data-standard
   receptor-testing-by-disease:
     statement: >-
       Receptor testing differs by disease: ER is commonly tested in DCIS while HER2 generally is

@@ -1,0 +1,13 @@
+kind: source
+label: NAACCR data standards and data dictionary
+source_type: public_documentation
+locator_type: url
+locator: https://www.naaccr.org/data-standards-data-dictionary/
+version_scope: >-
+  Standard registry item code meanings (laterality, behavior, vital status, derived stage
+  groups, collaborative-stage site-specific factors, and 2018 site-specific data items) used for
+  comparison with the internal registry extraction.
+notes:
+  - >-
+    A comparison source; agreement of represented codes with the standard does not by itself
+    establish that every extraction rule follows it.
