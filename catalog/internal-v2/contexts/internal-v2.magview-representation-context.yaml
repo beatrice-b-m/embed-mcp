@@ -166,8 +166,6 @@ claims:
       public credentialed-access EMBED Open Data release (EMBED V1 cohorts 1 and 2); the value is
       constant within a patient.
     status: verified
-    caveats:
-      - Release membership does not describe the patient's clinical history or cohort eligibility.
     sources:
       - internal-v2.magview-maintainer-clarifications
       - internal-v2.magview-coded-value-observation

@@ -6,8 +6,6 @@ definition: >-
 value_type: flag
 evidence: [maintainer_confirmed, observed_source_values]
 search_terms: [open data flag, open data release, public EMBED release, credentialed access]
-caveats:
-  - Release membership is a data-distribution fact, not a clinical or cohort-selection attribute.
 topics: [topic.workflow]
 cites:
   - internal-v2.magview-representation-context#open-data-membership
