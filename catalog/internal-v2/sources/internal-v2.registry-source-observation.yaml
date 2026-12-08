@@ -1,0 +1,14 @@
+kind: source
+label: Internal V2 cancer-registry targeted structure and value observation
+source_type: supporting_internal
+locator_type: logical_artifact
+locator: internal-v2 cancer-registry targeted column, key, and code review
+version_scope: >-
+  Question scope: the registry column inventory and parse types, the tumor-record row key, the
+  registry identifier's written form, represented code values of already identified coded
+  columns, the receptor derivation, and the stage-column value forms.
+notes:
+  - Only non-identifying represented codes needed for reconciliation were reviewed.
+  - >-
+    Absence of a documented value from the current artifact is not treated as proof that it is
+    impossible.

@@ -1,0 +1,706 @@
+kind: table
+label: registryEMBEDPreprocessed_ANON
+grain: one Georgia cancer-registry tumor record of one patient
+caveats:
+  - >-
+    Physical types are parse types rather than source-declared types; several coded columns are
+    parsed as floating point and written with a decimal, such as 1.0 or 22.0.
+  - >-
+    No embedded schema or nullability contract is supplied; every column is conservatively
+    nullable, independently of observed missingness.
+  - >-
+    The table is a processed form of the registry extract: dates are assembled from parts with
+    missing parts filled, and the stage-group, TNM, and receptor columns are derived.
+    Cite internal-v2.cancer-registry-context#registry-missing-date-part,
+    #registry-stage-columns, and #registry-receptor-derivation.
+  - >-
+    Unmapped columns remain physically inventoried; their registry item meanings are not
+    reconciled in this catalog.
+keys:
+  tumor-record:
+    key_type: technical
+    uniqueness: unique
+    completeness: complete
+    evidence: [observed_source_values]
+    caveats:
+      - >-
+        Identifies one tumor record within the represented patient; it is not durable across
+        registry extractions.
+    columns: [empi_anon, TUMOR_RECORD_NUMBER]
+  magview-registry-pointer:
+    key_type: technical
+    uniqueness: not_unique
+    completeness: incomplete
+    evidence: [observed_source_values, maintainer_confirmed]
+    caveats:
+      - One pointer value can group several tumor records, and many rows carry no pointer.
+    columns: [empi_anon, cancer_outcome_registry_id]
+objects:
+  internal-v2.registry_tumor_record:
+    completeness: partial
+    authority: preferred
+    derivation: projected
+    identity_scope: >-
+      (empi_anon, TUMOR_RECORD_NUMBER) identifies one tumor record within this extraction.
+    rows_per_instance: exactly_one
+    longitudinal_identity: false
+    caveats:
+      - Coverage is limited to Georgia registry reporting up to the extraction's coverage end.
+    object: internal-v2.registry_tumor_record
+    cites:
+      - internal-v2.cancer-registry-context#registry-row-grain
+      - internal-v2.cancer-registry-context#registry-coverage-and-lag
+    columns: [empi_anon, TUMOR_RECORD_NUMBER]
+  patient:
+    completeness: partial
+    authority: reference
+    derivation: projected
+    identity_scope: Release-scoped anonymized patient identity shared with MagView.
+    rows_per_instance: one_or_more
+    longitudinal_identity: true
+    object: patient
+    columns: [empi_anon]
+columns:
+  TUMOR_RECORD_NUMBER:
+    type: int64
+    nullable: true
+  SEQUENCE_NUMBER:
+    type: int64
+    nullable: true
+  PRIMARY_SITE:
+    type: string
+    nullable: true
+    interpretations:
+      breast-topography:
+        representation: ICD-O-3 breast topography code C500 to C509 written without the dot
+        meaning: Primary site within the breast, such as C504 for upper-outer quadrant
+        status: verified
+        caveats:
+          - Only breast primary sites are represented in this extraction.
+        cites:
+          - internal-v2.cancer-registry-context#registry-code-forms
+  RACE_1:
+    type: int64
+    nullable: true
+  NHIA:
+    type: int64
+    nullable: true
+  HISTOLOGY_ICDO3:
+    type: int64
+    nullable: true
+    interpretations:
+      morphology:
+        representation: four-digit integer
+        meaning: ICD-O-3 morphology code; with BEHAVIOR_ICDO3 it forms a code such as 8500/3
+        status: verified
+        cites:
+          - internal-v2.cancer-registry-context#registry-code-forms
+          - internal-v2.cancer-registry-context#icdo3-severity-crosswalk
+  BEHAVIOR_ICDO3:
+    type: int64
+    nullable: true
+    interpretations:
+      "2":
+        representation: "2"
+        meaning: In situ
+        status: verified
+        cites:
+          - internal-v2.cancer-registry-context#registry-code-forms
+      "3":
+        representation: "3"
+        meaning: Malignant, primary site
+        status: verified
+        cites:
+          - internal-v2.cancer-registry-context#registry-code-forms
+  LATERALITY:
+    type: int64
+    nullable: true
+    interpretations:
+      "1":
+        representation: "1"
+        meaning: Right; origin of primary
+        status: unverified
+        cites:
+          - internal-v2.cancer-registry-context#registry-code-forms
+      "2":
+        representation: "2"
+        meaning: Left; origin of primary
+        status: unverified
+        cites:
+          - internal-v2.cancer-registry-context#registry-code-forms
+      "3":
+        representation: "3"
+        meaning: Only one side involved; right or left origin unspecified
+        status: unverified
+        cites:
+          - internal-v2.cancer-registry-context#registry-code-forms
+      "4":
+        representation: "4"
+        meaning: Bilateral involvement at diagnosis, lateral origin unknown, stated as a single primary
+        status: unverified
+        cites:
+          - internal-v2.cancer-registry-context#registry-code-forms
+      "9":
+        representation: "9"
+        meaning: Paired site, but no information concerning laterality
+        status: unverified
+        cites:
+          - internal-v2.cancer-registry-context#registry-code-forms
+  DIAGNOSTIC_CONFIRMATION:
+    type: int64
+    nullable: true
+  PRIMARY_PAYER_AT_DX:
+    type: int64
+    nullable: true
+  RX_SUMM_SURG_PRIM_SITE:
+    type: double
+    nullable: true
+  RX_SUMM_SURG_PRIM_SITE_2023:
+    type: string
+    nullable: true
+  RX_SUMM_SCOPE_REG_LN_SUR:
+    type: int64
+    nullable: true
+  RX_SUMM_HORMONE:
+    type: int64
+    nullable: true
+  RX_SUMM_CHEMO:
+    type: int64
+    nullable: true
+  RX_SUMM_BRM:
+    type: int64
+    nullable: true
+  RX_SUMM_RADIATION:
+    type: double
+    nullable: true
+  RX_SUMM_OTHER:
+    type: int64
+    nullable: true
+  PHASE_I_RADIATION_TREATMENT_MODALITY:
+    type: double
+    nullable: true
+  PHASE_II_RADIATION_TREATMENT_MODALITY:
+    type: double
+    nullable: true
+  PHASE_III_RADIATION_TREATMENT_MODALITY:
+    type: double
+    nullable: true
+  CS_SITE_SPECIFIC_FACTOR1_ER:
+    type: double
+    nullable: true
+  CS_SITE_SPECIFIC_FACTOR2_PR:
+    type: double
+    nullable: true
+  CS_SITE_SPECIFIC_FACTOR15_HER2:
+    type: double
+    nullable: true
+  CS_SITE_SPECIFIC_FACTOR16_COMBO_ER_PR_HER2:
+    type: double
+    nullable: true
+  ESTROGEN_RECEPTOR_SUMMARY:
+    type: double
+    nullable: true
+  PROGESTERONE_RECEPTOR_SUMMARY:
+    type: double
+    nullable: true
+  HER2_OVERALL_SUMMARY:
+    type: double
+    nullable: true
+  DERIVED_AJCC_6_STAGE_GRP:
+    type: double
+    nullable: true
+  DERIVED_AJCC_7_STAGE_GRP:
+    type: double
+    nullable: true
+    caveats:
+      - >-
+        Numeric NAACCR storage code, such as 120 for stage group 1A; STAGE_GRP carries its text
+        form.
+  DERIVED_SS2000:
+    type: double
+    nullable: true
+  DERIVED_SEER_CMB_STG_GRP:
+    type: string
+    nullable: true
+  DERIVED_EOD_2018_STAGE_GROUP:
+    type: string
+    nullable: true
+  DERIVED_SUMMARY_STAGE_2018:
+    type: double
+    nullable: true
+  VITAL_STATUS:
+    type: int64
+    nullable: true
+    interpretations:
+      "0":
+        representation: "0"
+        meaning: Dead as of the date of last contact
+        status: unverified
+        cites:
+          - internal-v2.cancer-registry-context#registry-code-forms
+      "1":
+        representation: "1"
+        meaning: Alive as of the date of last contact
+        status: unverified
+        cites:
+          - internal-v2.cancer-registry-context#registry-code-forms
+  PRIMARY_CAUSE_OF_DEATH:
+    type: string
+    nullable: true
+  DATE_OF_DIAGNOSIS_MISSING_DATE_PART:
+    type: string
+    nullable: true
+    interpretations:
+      M:
+        representation: M
+        meaning: The month was missing and set to 1; the day was present
+        status: verified
+        caveats:
+          - Not represented in the current extraction.
+        cites:
+          - internal-v2.cancer-registry-context#registry-missing-date-part
+      D:
+        representation: D
+        meaning: The day was missing and set to 1; the month may also have been missing and set to 1
+        status: verified
+        cites:
+          - internal-v2.cancer-registry-context#registry-missing-date-part
+      none:
+        representation: null or blank
+        represented_values: [""]
+        meaning: No date part was missing
+        status: verified
+        cites:
+          - internal-v2.cancer-registry-context#registry-missing-date-part
+  RX_SUMM_DATE_HORMONE_MISSING_DATE_PART:
+    type: string
+    nullable: true
+    interpretations:
+      M:
+        representation: M
+        meaning: The month was missing and taken from the diagnosis date; the day was present
+        status: verified
+        caveats:
+          - Not represented in the current extraction.
+        cites:
+          - internal-v2.cancer-registry-context#registry-missing-date-part
+      D:
+        representation: D
+        meaning: The day was missing and taken from the diagnosis date; the month may also have been missing and taken from the diagnosis date
+        status: verified
+        cites:
+          - internal-v2.cancer-registry-context#registry-missing-date-part
+      none:
+        representation: null or blank
+        represented_values: [""]
+        meaning: No date part was missing
+        status: verified
+        cites:
+          - internal-v2.cancer-registry-context#registry-missing-date-part
+  RX_SUMM_DT_SURGERY_MISSING_DATE_PART:
+    type: string
+    nullable: true
+    interpretations:
+      M:
+        representation: M
+        meaning: The month was missing and taken from the diagnosis date; the day was present
+        status: verified
+        caveats:
+          - Not represented in the current extraction.
+        cites:
+          - internal-v2.cancer-registry-context#registry-missing-date-part
+      D:
+        representation: D
+        meaning: The day was missing and taken from the diagnosis date; the month may also have been missing and taken from the diagnosis date
+        status: verified
+        cites:
+          - internal-v2.cancer-registry-context#registry-missing-date-part
+      none:
+        representation: null or blank
+        represented_values: [""]
+        meaning: No date part was missing
+        status: verified
+        cites:
+          - internal-v2.cancer-registry-context#registry-missing-date-part
+  RX_SUMM_DATE_CHEMO_MISSING_DATE_PART:
+    type: string
+    nullable: true
+    interpretations:
+      M:
+        representation: M
+        meaning: The month was missing and taken from the diagnosis date; the day was present
+        status: verified
+        caveats:
+          - Not represented in the current extraction.
+        cites:
+          - internal-v2.cancer-registry-context#registry-missing-date-part
+      D:
+        representation: D
+        meaning: The day was missing and taken from the diagnosis date; the month may also have been missing and taken from the diagnosis date
+        status: verified
+        cites:
+          - internal-v2.cancer-registry-context#registry-missing-date-part
+      none:
+        representation: null or blank
+        represented_values: [""]
+        meaning: No date part was missing
+        status: verified
+        cites:
+          - internal-v2.cancer-registry-context#registry-missing-date-part
+  RX_SUMM_DATE_BRM_MISSING_DATE_PART:
+    type: string
+    nullable: true
+    interpretations:
+      M:
+        representation: M
+        meaning: The month was missing and taken from the diagnosis date; the day was present
+        status: verified
+        caveats:
+          - Not represented in the current extraction.
+        cites:
+          - internal-v2.cancer-registry-context#registry-missing-date-part
+      D:
+        representation: D
+        meaning: The day was missing and taken from the diagnosis date; the month may also have been missing and taken from the diagnosis date
+        status: verified
+        cites:
+          - internal-v2.cancer-registry-context#registry-missing-date-part
+      none:
+        representation: null or blank
+        represented_values: [""]
+        meaning: No date part was missing
+        status: verified
+        cites:
+          - internal-v2.cancer-registry-context#registry-missing-date-part
+  RX_SUMM_DT_RADIATION_MISSING_DATE_PART:
+    type: string
+    nullable: true
+    interpretations:
+      M:
+        representation: M
+        meaning: The month was missing and taken from the diagnosis date; the day was present
+        status: verified
+        caveats:
+          - Not represented in the current extraction.
+        cites:
+          - internal-v2.cancer-registry-context#registry-missing-date-part
+      D:
+        representation: D
+        meaning: The day was missing and taken from the diagnosis date; the month may also have been missing and taken from the diagnosis date
+        status: verified
+        cites:
+          - internal-v2.cancer-registry-context#registry-missing-date-part
+      none:
+        representation: null or blank
+        represented_values: [""]
+        meaning: No date part was missing
+        status: verified
+        cites:
+          - internal-v2.cancer-registry-context#registry-missing-date-part
+  RX_SUMM_DATE_OTHER_MISSING_DATE_PART:
+    type: string
+    nullable: true
+    interpretations:
+      M:
+        representation: M
+        meaning: The month was missing and taken from the diagnosis date; the day was present
+        status: verified
+        caveats:
+          - Not represented in the current extraction.
+        cites:
+          - internal-v2.cancer-registry-context#registry-missing-date-part
+      D:
+        representation: D
+        meaning: The day was missing and taken from the diagnosis date; the month may also have been missing and taken from the diagnosis date
+        status: verified
+        cites:
+          - internal-v2.cancer-registry-context#registry-missing-date-part
+      none:
+        representation: null or blank
+        represented_values: [""]
+        meaning: No date part was missing
+        status: verified
+        cites:
+          - internal-v2.cancer-registry-context#registry-missing-date-part
+  DATE_OF_LAST_CONTACT_MISSING_DATE_PART:
+    type: double
+    nullable: true
+    caveats:
+      - >-
+        Represented with no values in the current extraction, so it parses as a number; the
+        flag codes are those of the other *_MISSING_DATE_PART columns.
+  empi_anon:
+    type: int64
+    nullable: true
+    maps:
+      - {id: identity.patient_identifier, mapping: direct}
+  DATE_OF_DIAGNOSIS_ANON:
+    type: timestamp[ns]
+    nullable: true
+    caveats:
+      - >-
+        May record the cancer surgery date rather than an earlier positive biopsy; a missing
+        month or day was set to 1, as flagged in DATE_OF_DIAGNOSIS_MISSING_DATE_PART.
+        Cite internal-v2.cancer-registry-context#registry-diagnosis-date.
+  RX_SUMM_DATE_HORMONE_ANON:
+    type: timestamp[ns]
+    nullable: true
+    caveats:
+      - >-
+        A missing month or day was taken from the diagnosis date, as flagged in
+        RX_SUMM_DATE_HORMONE_MISSING_DATE_PART.
+        Cite internal-v2.cancer-registry-context#registry-missing-date-part.
+  RX_SUMM_DT_SURGERY_ANON:
+    type: timestamp[ns]
+    nullable: true
+    caveats:
+      - >-
+        A missing month or day was taken from the diagnosis date, as flagged in
+        RX_SUMM_DT_SURGERY_MISSING_DATE_PART.
+        Cite internal-v2.cancer-registry-context#registry-missing-date-part.
+  RX_SUMM_DATE_CHEMO_ANON:
+    type: timestamp[ns]
+    nullable: true
+    caveats:
+      - >-
+        A missing month or day was taken from the diagnosis date, as flagged in
+        RX_SUMM_DATE_CHEMO_MISSING_DATE_PART.
+        Cite internal-v2.cancer-registry-context#registry-missing-date-part.
+  RX_SUMM_DATE_BRM_ANON:
+    type: timestamp[ns]
+    nullable: true
+    caveats:
+      - >-
+        A missing month or day was taken from the diagnosis date, as flagged in
+        RX_SUMM_DATE_BRM_MISSING_DATE_PART.
+        Cite internal-v2.cancer-registry-context#registry-missing-date-part.
+  RX_SUMM_DT_RADIATION_ANON:
+    type: timestamp[ns]
+    nullable: true
+    caveats:
+      - >-
+        A missing month or day was taken from the diagnosis date, as flagged in
+        RX_SUMM_DT_RADIATION_MISSING_DATE_PART.
+        Cite internal-v2.cancer-registry-context#registry-missing-date-part.
+  RX_SUMM_DATE_OTHER_ANON:
+    type: timestamp[ns]
+    nullable: true
+    caveats:
+      - >-
+        A missing month or day was taken from the diagnosis date, as flagged in
+        RX_SUMM_DATE_OTHER_MISSING_DATE_PART.
+        Cite internal-v2.cancer-registry-context#registry-missing-date-part.
+  DATE_OF_LAST_CONTACT_ANON:
+    type: timestamp[ns]
+    nullable: true
+    caveats:
+      - >-
+        A missing month or day was taken from the diagnosis date, as flagged in
+        DATE_OF_LAST_CONTACT_MISSING_DATE_PART.
+        Cite internal-v2.cancer-registry-context#registry-missing-date-part.
+  AGE_AT_DIAGNOSIS_ANON:
+    type: int64
+    nullable: true
+  T_Stage:
+    type: string
+    nullable: true
+    caveats:
+      - >-
+        Not a recorded T category: an approximate lookup from the stage group, listing the T
+        categories the group allows. Cite internal-v2.cancer-registry-context#registry-stage-columns.
+  N_Stage:
+    type: string
+    nullable: true
+    caveats:
+      - >-
+        Not a recorded N category: an approximate lookup from the stage group, listing the N
+        categories the group allows. Cite internal-v2.cancer-registry-context#registry-stage-columns.
+  M_Stage:
+    type: string
+    nullable: true
+    caveats:
+      - >-
+        Not a recorded M category: a lookup from the stage group.
+        Cite internal-v2.cancer-registry-context#registry-stage-columns.
+  STAGE_GRP:
+    type: string
+    nullable: true
+    caveats:
+      - >-
+        The AJCC 7th edition derived stage group where present, otherwise the derived EOD 2018
+        stage group. Cite internal-v2.cancer-registry-context#registry-stage-columns.
+    interpretations:
+      stage-group:
+        representation: Stage group written 0, 1, 1A, 1B, 2, 2A, 2B, 3, 3A, 3B, 3C, or 4
+        meaning: Registry-derived AJCC anatomic stage group, from one of two source items
+        status: verified
+        cites:
+          - internal-v2.cancer-registry-context#registry-stage-columns
+      "88":
+        representation: "88"
+        meaning: Stage group not applicable
+        status: unverified
+        cites:
+          - internal-v2.cancer-registry-context#registry-stage-columns
+      "90":
+        representation: "90"
+        meaning: Occult
+        status: unverified
+        cites:
+          - internal-v2.cancer-registry-context#registry-stage-columns
+      "99":
+        representation: "99"
+        meaning: Stage group unknown
+        status: unverified
+        cites:
+          - internal-v2.cancer-registry-context#registry-stage-columns
+  ESTROGEN_RECEPTOR:
+    type: double
+    nullable: true
+    caveats:
+      - >-
+        Copied from ESTROGEN_RECEPTOR_SUMMARY, otherwise recoded from CS_SITE_SPECIFIC_FACTOR1_ER.
+        Cite internal-v2.cancer-registry-context#registry-receptor-derivation.
+    interpretations:
+      "0":
+        representation: "0"
+        represented_values: ["0", "0.0"]
+        meaning: Negative
+        status: verified
+        cites:
+          - internal-v2.cancer-registry-context#registry-receptors
+      "1":
+        representation: "1"
+        represented_values: ["1", "1.0"]
+        meaning: Positive
+        status: verified
+        cites:
+          - internal-v2.cancer-registry-context#registry-receptors
+      "7":
+        representation: "7"
+        represented_values: ["7", "7.0"]
+        meaning: Test ordered, result unavailable
+        status: verified
+        cites:
+          - internal-v2.cancer-registry-context#registry-receptors
+      "9":
+        representation: "9"
+        represented_values: ["9", "9.0"]
+        meaning: Undocumented or unavailable
+        status: verified
+        cites:
+          - internal-v2.cancer-registry-context#registry-receptors
+      "30":
+        representation: "30"
+        represented_values: ["30", "30.0"]
+        meaning: >-
+          Collaborative-stage factor value 030 carried through without recoding; its meaning is
+          unknown and it is not on the 0, 1, 7, 9 scale
+        status: unresolved
+        cites:
+          - internal-v2.cancer-registry-context#registry-receptor-derivation
+  PROGESTERONE_RECEPTOR:
+    type: double
+    nullable: true
+    caveats:
+      - >-
+        Copied from PROGESTERONE_RECEPTOR_SUMMARY, otherwise recoded from CS_SITE_SPECIFIC_FACTOR2_PR.
+        Cite internal-v2.cancer-registry-context#registry-receptor-derivation.
+    interpretations:
+      "0":
+        representation: "0"
+        represented_values: ["0", "0.0"]
+        meaning: Negative
+        status: verified
+        cites:
+          - internal-v2.cancer-registry-context#registry-receptors
+      "1":
+        representation: "1"
+        represented_values: ["1", "1.0"]
+        meaning: Positive
+        status: verified
+        cites:
+          - internal-v2.cancer-registry-context#registry-receptors
+      "7":
+        representation: "7"
+        represented_values: ["7", "7.0"]
+        meaning: Test ordered, result unavailable
+        status: verified
+        cites:
+          - internal-v2.cancer-registry-context#registry-receptors
+      "9":
+        representation: "9"
+        represented_values: ["9", "9.0"]
+        meaning: Undocumented or unavailable
+        status: verified
+        cites:
+          - internal-v2.cancer-registry-context#registry-receptors
+      "30":
+        representation: "30"
+        represented_values: ["30", "30.0"]
+        meaning: >-
+          Collaborative-stage factor value 030 carried through without recoding; its meaning is
+          unknown and it is not on the 0, 1, 7, 9 scale
+        status: unresolved
+        cites:
+          - internal-v2.cancer-registry-context#registry-receptor-derivation
+  HER2:
+    type: double
+    nullable: true
+    caveats:
+      - >-
+        Copied from HER2_OVERALL_SUMMARY, otherwise recoded from CS_SITE_SPECIFIC_FACTOR15_HER2.
+        Cite internal-v2.cancer-registry-context#registry-receptor-derivation.
+    interpretations:
+      "0":
+        representation: "0"
+        represented_values: ["0", "0.0"]
+        meaning: Negative; on rows copied from HER2_OVERALL_SUMMARY it also covers equivocal
+        status: verified
+        cites:
+          - internal-v2.cancer-registry-context#registry-receptors
+      "1":
+        representation: "1"
+        represented_values: ["1", "1.0"]
+        meaning: Positive
+        status: verified
+        cites:
+          - internal-v2.cancer-registry-context#registry-receptors
+      "7":
+        representation: "7"
+        represented_values: ["7", "7.0"]
+        meaning: Test ordered, result unavailable
+        status: verified
+        cites:
+          - internal-v2.cancer-registry-context#registry-receptors
+      "9":
+        representation: "9"
+        represented_values: ["9", "9.0"]
+        meaning: Undocumented or unavailable
+        status: verified
+        cites:
+          - internal-v2.cancer-registry-context#registry-receptors
+      "30":
+        representation: "30"
+        represented_values: ["30", "30.0"]
+        meaning: >-
+          Collaborative-stage factor value 030 carried through without recoding; its meaning is
+          unknown and it is not on the 0, 1, 7, 9 scale
+        status: unresolved
+        cites:
+          - internal-v2.cancer-registry-context#registry-receptor-derivation
+  cancer_outcome_registry_id:
+    type: double
+    nullable: true
+    caveats:
+      - >-
+        Written as a decimal, such as 1.0, while the MagView occurrence is written as an integer;
+        compare the integral value, not the text.
+    maps:
+      - id: internal-v2.technical.cancer_registry_record_identifier
+        mapping: conditional
+        notes:
+          - >-
+            Meaningful only as the tuple (empi_anon, cancer_outcome_registry_id); one value can
+            group several tumor records.
+        composite_with: empi_anon
