@@ -28,9 +28,9 @@ claims:
   registry-rows-are-events:
     statement: >-
       Every registry row is a patient-scoped cancer event. The MagView pointer is the tuple
-      (empi_anon, cancer_outcome_registry_id); the identifier is null on many registry rows, and
-      some values match no MagView row. Such rows are registry diagnoses never linked to an
-      imaging accession.
+      (empi_anon, cancer_outcome_registry_id), which may match several tumor records; the
+      identifier is null on many registry rows, and some values match no MagView row. Such rows
+      are registry diagnoses never linked to an imaging accession.
     status: verified
     caveats:
       - A missing pointer must not gate outcome ascertainment.

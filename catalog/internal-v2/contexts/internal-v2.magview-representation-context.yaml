@@ -174,14 +174,17 @@ claims:
       - internal-v2.magview-grain-observation
   cancer-registry-reference:
     statement: >-
-      The cancer_outcome_registry_id column is a patient-local one-based sequence for entries in
-      a separate Georgia cancer-registry-derived pathology table and is meaningful only together
+      The cancer_outcome_registry_id column is a patient-local one-based sequence for registry
+      entries in a separate Georgia cancer-registry-derived pathology table and is meaningful only together
       with empi_anon; it is not itself a cancer diagnosis or outcome.
     status: verified
     caveats:
       - >-
-        The separate registry table and its physical relationship are not yet included in the
-        profile binding.
+        One registry entry can span several tumor records, so the tuple can match more than one
+        registry row (internal-v2.join.magview-registry-reference).
+      - >-
+        The registry writes the identifier as a decimal, such as 1.0, and MagView as an integer;
+        the two match on integral value, not on text.
       - >-
         The first represented registry entry for a patient has identifier 1 and each subsequent
         entry increments that patient's identifier by one.
