@@ -1,0 +1,12 @@
+kind: source
+label: EMBEDv2 public documentation and release manuscript
+source_type: public_documentation
+locator_type: logical_artifact
+locator: EMBEDv2 public dataset documentation and release manuscript (forthcoming)
+version_scope: >-
+  Meaning, derivation, and de-identification statements for the EMBED V2 Open Data release,
+  published with the release by the EMBED maintainers.
+notes:
+  - >-
+    A claim citing this source states the dataset maintainers' account of the release; the
+    locator will name the published page or section once it is available.

@@ -157,6 +157,12 @@ Compare internal V2 observations with all applicable evidence:
 - [public EMBED documentation](https://docs.hitilab.com/datasets/embed), which
   primarily describes earlier public representations.
 
+The open-v2 profile is the public-facing catalog and cites only public,
+release-legend, and release-schema sources. Its meaning claims that the
+public EMBEDv2 documentation will carry cite `open-v2.embedv2-documentation`
+with the evidence value `public_documentation`; internal-v2 and the
+semantic module may still record `maintainer_confirmed`.
+
 Do not assume historical documentation was carried forward unchanged. Record
 conflicts and uncertainty at claim level. Never copy raw rows, identifiers,
 dates, report text, extracts, empirical counts, distributions, or statistics
