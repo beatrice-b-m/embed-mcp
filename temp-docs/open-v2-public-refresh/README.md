@@ -1,7 +1,8 @@
 # open-v2 public refresh (working document)
 
-Status: all eight area reviews returned and consolidated below; awaiting
-maintainer answers and agreement on the work sequence. No catalog edits yet. This document governs only this work; it never overrides the
+Status: profile-wide clean-up (step 1 of the work order) is on branch
+`open-v2-public-cleanup`; semantic moves, contradictions, area ports, and the
+image layer remain. This document governs only this work; it never overrides the
 catalog, the implementation, or `docs/`.
 
 ## Purpose
@@ -34,6 +35,28 @@ internal users need.
 6. Excluded from open-v2: hormone, procedure and cancer history; the cancer
    registry; ROI; internal topology and maintainer contexts; internal
    sources; the Open Data membership feature.
+7. Meaning claims that the EMBEDv2 documentation will carry cite the source
+   `open-v2.embedv2-documentation` with the evidence kind
+   `public_documentation`; its locator is updated when the documentation is
+   published.
+8. Public text may name MagView. The open data calls the MagView table the
+   clinical data table.
+9. The date-shift bound is not stated publicly; open-v2 says only that
+   absolute dates are shifted.
+10. Portable image features move from internal-v2 to semantic now, before
+    the image release schema is fixed.
+
+## Work order
+
+1. Profile-wide clean-up: re-citation, legend roles, catalog-voice wording.
+   Done on `open-v2-public-cleanup`.
+2. Semantic moves, split, and rewording.
+3. Resolve the contradictions between profiles.
+4. Area-by-area ports.
+5. Image-layer groundwork.
+
+Items to verify against the released tables stay listed below until the
+tables are final.
 
 ## Review areas
 
@@ -170,18 +193,8 @@ acquisition group, V1c version boundary; all ROI.
 
 ## Open questions
 
-Decisions for this work:
-
-- How claims that need the forthcoming EMBEDv2 documentation are cited until
-  it exists (placeholder public source).
-- Whether to add a `public_documentation` evidence kind to the model.
-- Whether portable image features move to semantic now or wait for the
-  release schema.
-
 Publication policy (maintainer):
 
-- May public text name MagView as the source reporting system?
-- May the approximate date-shift bound be stated?
 - Should public docs describe assessment X beyond "No Assessment", the
   assessment reduction precedences, the biopsy-technique grouping, the
   report-sequence addendum reading, and the risk percentage-point scale and
@@ -212,3 +225,4 @@ Release facts (maintainer):
 
 - 2026-12-14: created with agreed decisions and the eight review areas.
 - 2026-12-14: consolidated the eight area reviews into findings and questions.
+- 2026-12-14: recorded decisions 7–10 and the work order; completed step 1.
