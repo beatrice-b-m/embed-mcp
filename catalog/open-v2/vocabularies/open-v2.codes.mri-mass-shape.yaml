@@ -3,6 +3,7 @@ label: MRI mass-shape codes
 completeness: unknown
 null_meaning: [undocumented]
 parsing: atomic
+legend_role: release_legend
 evidence: [release_legend]
 codes:
   I: irregular mass

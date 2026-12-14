@@ -3,6 +3,7 @@ label: Calcification distribution codes
 completeness: unknown
 null_meaning: [undocumented]
 parsing: atomic
+legend_role: release_legend
 evidence: [release_legend]
 codes:
   C: Clustered

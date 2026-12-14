@@ -3,6 +3,7 @@ label: Pathology finding codes
 completeness: unknown
 null_meaning: [undocumented]
 parsing: shared_slot_dictionary
+legend_role: release_legend
 evidence: [release_legend, public_documentation]
 caveats:
   - >-

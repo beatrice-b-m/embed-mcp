@@ -3,6 +3,7 @@ label: Mammographic mass-density codes
 completeness: unknown
 null_meaning: [undocumented]
 parsing: atomic
+legend_role: release_legend
 evidence: [release_legend]
 codes:
   "0": Fat containing

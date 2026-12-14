@@ -3,6 +3,7 @@ label: Mammography exam-type codes
 completeness: unknown
 null_meaning: [undocumented]
 parsing: atomic
+legend_role: release_legend
 evidence: [release_legend]
 codes:
   diagnostic: diagnostic exam
