@@ -31,7 +31,7 @@ claims:
     status: verified
     sources:
       - open-v2.release-schema
-      - open-v2.maintainer-clarification-2026-07-29
+      - open-v2.embedv2-documentation
   natural-key-limit:
     statement: >-
       No tested natural tuple uniquely identifies every report row in the registered open-v2
@@ -39,7 +39,7 @@ claims:
     status: reconciled
     caveats:
       - The technical export index is not a documented durable report identifier.
-    sources: [open-v2.catalog-linkage-review]
+    sources: [open-v2.release-schema]
   sequence-meaning:
     statement: >-
       MagView increments rseq when a new report version is created; within an accession the
@@ -52,8 +52,7 @@ claims:
       - Ordinary source-system and site heterogeneity can produce duplicate natural tuples.
     sources:
       - open-v2.release-schema
-      - open-v2.catalog-linkage-review
-      - open-v2.maintainer-clarification-2026-07-29
+      - open-v2.embedv2-documentation
   addendum-link:
     statement: >-
       Reports with rseq greater than the accession minimum are expected to be later report
@@ -67,8 +66,7 @@ claims:
     sources:
       - open-v2.release-schema
       - open-v2.release-legend
-      - open-v2.catalog-linkage-review
-      - open-v2.maintainer-clarification-2026-07-29
+      - open-v2.embedv2-documentation
   finding-join-multiplication:
     statement: >-
       Joining report rows to finding-grain tables by accession can multiply both report and
@@ -76,4 +74,4 @@ claims:
     status: reconciled
     caveats:
       - Aggregate or select reports only under an explicit report policy.
-    sources: [open-v2.catalog-linkage-review]
+    sources: [open-v2.release-schema]

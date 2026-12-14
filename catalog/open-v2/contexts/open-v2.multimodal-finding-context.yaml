@@ -53,7 +53,7 @@ claims:
       - Use the separate exam/modality features for modality availability.
     sources:
       - open-v2.release-schema
-      - open-v2.maintainer-clarification-2026-07-29
+      - open-v2.embedv2-documentation
   mammography-aggregate-semantics:
     statement: >-
       Exam-level and breast-side-level mass, calcification, asymmetry, and
@@ -64,7 +64,7 @@ claims:
       - These summaries do not aggregate ultrasound or MRI descriptors.
     sources:
       - open-v2.release-schema
-      - open-v2.maintainer-clarification-2026-07-29
+      - open-v2.embedv2-documentation
   synthetic-contralateral-finding:
     statement: >-
       After excluding finding number -9, accession and finding number identify a distinct
@@ -79,7 +79,7 @@ claims:
         identifier across accessions, episodes, or modalities.
     sources:
       - open-v2.release-schema
-      - open-v2.maintainer-clarification-2026-07-29
+      - open-v2.embedv2-documentation
   finding-side-null:
     statement: >-
       A null side attached to a clinical finding represents a bilateral finding; outside that
@@ -92,7 +92,7 @@ claims:
         applies to every field.
     sources:
       - open-v2.release-schema
-      - open-v2.maintainer-clarification-2026-07-29
+      - open-v2.embedv2-documentation
   field-specific-parsing:
     statement: >-
       Loosely structured coded fields do not share one guaranteed delimiter, ordering,
@@ -103,4 +103,4 @@ claims:
         Without field-specific evidence, preserve source strings, treat ordering as
         non-informative, and treat null as unknown or missing.
     sources:
-      - open-v2.maintainer-clarification-2026-07-29
+      - open-v2.embedv2-documentation

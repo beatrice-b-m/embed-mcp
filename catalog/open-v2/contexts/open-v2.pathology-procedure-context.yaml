@@ -55,7 +55,7 @@ claims:
     status: reconciled
     caveats:
       - Joining can multiply rows and incomplete tuples require an explicit policy.
-    sources: [open-v2.release-schema, open-v2.catalog-linkage-review]
+    sources: [open-v2.release-schema]
   finding-versus-biopsy-side:
     statement: >-
       The side component of the registered imaging relationship is finding side, not biopsy
@@ -75,8 +75,7 @@ claims:
     sources:
       - open-v2.release-schema
       - open-v2.release-legend
-      - open-v2.catalog-linkage-review
-      - open-v2.maintainer-clarification-2026-07-29
+      - open-v2.embedv2-documentation
   pathology-code-mappings:
     statement: >-
       Pathology descriptor codes observed in open-v2 but absent from the released legend are
@@ -89,7 +88,7 @@ claims:
         and data processing.
     sources:
       - open-v2.release-legend
-      - open-v2.maintainer-clarification-2026-07-29
+      - open-v2.embedv2-documentation
   severity-meaning:
     statement: >-
       Pathology severity is the inverse coded group of the most severe attached pathology
@@ -102,7 +101,7 @@ claims:
         negative.
     sources:
       - open-v2.release-schema
-      - open-v2.maintainer-clarification-2026-07-29
+      - open-v2.embedv2-documentation
   severity-aggregation:
     statement: >-
       Exam-level and breast-side-level pathology severity are aggregated by taking the minimum,
@@ -115,7 +114,7 @@ claims:
         value.
     sources:
       - open-v2.release-schema
-      - open-v2.maintainer-clarification-2026-07-29
+      - open-v2.embedv2-documentation
   patient-aggregate-absence:
     statement: >-
       The registered open-v2 bindings expose pathology-severity values and side- and exam-level
@@ -128,7 +127,7 @@ claims:
         policy is authoritative.
     sources:
       - open-v2.release-schema
-      - open-v2.maintainer-clarification-2026-07-29
+      - open-v2.embedv2-documentation
   outcome-capture-not-established:
     statement: >-
       The registered open-v2 metadata and public pathology-attribution documentation do not

@@ -57,7 +57,7 @@ claims:
     sources:
       - open-v2.release-schema
       - open-v2.release-legend
-      - open-v2.maintainer-clarification-2026-07-29
+      - open-v2.embedv2-documentation
   wide-table-colocation:
     statement: >-
       Co-location of fields in combined_anon does not establish that they were observed at the
@@ -65,7 +65,7 @@ claims:
     status: reconciled
     caveats:
       - The wide table's construction remains unresolved.
-    sources: [open-v2.release-schema, open-v2.catalog-linkage-review]
+    sources: [open-v2.release-schema]
   wide-object-projection:
     statement: >-
       Combined_anon projects patient, exam, finding, procedure, and pathology fields onto wide
@@ -76,7 +76,7 @@ claims:
       - >-
         Use canonical or co-located normalized bindings to understand object representation
         before relying on a wide projection.
-    sources: [open-v2.release-schema, open-v2.catalog-linkage-review]
+    sources: [open-v2.release-schema]
   unsupported-time-bindings:
     statement: >-
       The registered open-v2 feature bindings contain exam, procedure, and pathology-report

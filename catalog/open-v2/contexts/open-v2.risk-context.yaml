@@ -52,14 +52,13 @@ claims:
         numeric physical type.
     sources:
       - open-v2.release-schema
-      - open-v2.catalog-linkage-review
-      - open-v2.maintainer-clarification-2026-07-29
+      - open-v2.embedv2-documentation
   exam-coverage:
     statement: >-
       The risk-to-exam relationship is optional and does not establish that every exam has a
       risk record.
     status: reconciled
-    sources: [open-v2.catalog-linkage-review]
+    sources: [open-v2.release-schema]
   risk-availability:
     statement: >-
       The released risk scores were calculated during clinical care and extracted from the
@@ -70,4 +69,4 @@ claims:
         Clinical-time calculation does not by itself establish the exact calculation timestamp
         within the study episode.
     sources:
-      - open-v2.maintainer-clarification-2026-07-29
+      - open-v2.embedv2-documentation

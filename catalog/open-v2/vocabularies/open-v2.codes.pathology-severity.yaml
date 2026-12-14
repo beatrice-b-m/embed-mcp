@@ -2,7 +2,7 @@ kind: vocabulary
 label: Pathology severity groups
 completeness: closed
 parsing: atomic
-evidence: [maintainer_confirmed]
+evidence: [public_documentation]
 caveats:
   - "The scale is inverse: lower values represent more severe pathology."
   - Null means no pathology is attached and is not a benign or negative category.

@@ -52,8 +52,8 @@ claims:
       - Preserve the source string rather than imposing a canonical grammar.
     sources:
       - open-v2.release-legend
-      - open-v2.catalog-linkage-review
-      - open-v2.maintainer-clarification-2026-07-29
+      - open-v2.release-schema
+      - open-v2.embedv2-documentation
   recommendation-code-mappings:
     statement: >-
       Mappings for valid recommendation codes absent from the released legend are currently
@@ -66,7 +66,7 @@ claims:
         guess or silently normalize undocumented recommendation codes.
     sources:
       - open-v2.release-legend
-      - open-v2.maintainer-clarification-2026-07-29
+      - open-v2.embedv2-documentation
   wide-projection-boundary:
     statement: >-
       The assessment and recommendation columns in combined_anon are convenience projections,
@@ -74,4 +74,4 @@ claims:
     status: reconciled
     caveats:
       - Use the canonical imaging-finding binding when feature provenance matters.
-    sources: [open-v2.release-schema, open-v2.catalog-linkage-review]
+    sources: [open-v2.release-schema]
