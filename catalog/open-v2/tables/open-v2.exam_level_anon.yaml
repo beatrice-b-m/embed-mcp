@@ -2,9 +2,7 @@ kind: table
 label: exam_level_anon
 grain: exam
 caveats:
-  - >-
-    Anonymized study dates are not relationship keys unless their preservation properties are
-    documented.
+  - An anonymized study date is not an exam identifier or relationship key.
 keys:
   accession_identifier:
     key_type: natural
@@ -12,7 +10,7 @@ keys:
     completeness: complete
     evidence: [release_schema, cross_table_check]
     caveats:
-      - This is a release-verified locator, not a documented cross-profile database constraint.
+      - Accession is unique and complete in this release; this is not a cross-release constraint.
     columns: [acc_anon]
   patient_accession:
     key_type: natural

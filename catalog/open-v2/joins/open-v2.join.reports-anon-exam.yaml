@@ -7,9 +7,9 @@ cardinality:
 evidence: [release_schema, inference, unresolved]
 hazards:
   - Joining reports to finding-grain tables by accession multiplies rows.
-  - Report sequence is neither documented as chronological nor unique within accession.
+  - Report sequence is not unique within an accession.
 caveats:
-  - Report-to-exam referential coverage was not directly checked.
+  - Report-to-exam referential coverage is not documented.
 relationships: [clinical.exam-report]
 source_columns: [open-v2.reports_anon#acc_anon]
 target_columns: [open-v2.exam_level_anon#acc_anon]

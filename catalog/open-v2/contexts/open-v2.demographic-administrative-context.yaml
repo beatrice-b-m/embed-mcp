@@ -11,7 +11,7 @@ search_terms:
   - legal sex
   - EMBED version
 caveats:
-  - Do not convert data-quality errors into sentinel meanings without field-specific evidence.
+  - Data-quality errors in these fields, such as zero ages, are not sentinel codes.
   - >-
     Administrative legal sex, gender identity, and self-identified heritage are distinct
     constructs.

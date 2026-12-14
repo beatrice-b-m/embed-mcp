@@ -45,8 +45,8 @@ claims:
     sources: [open-v2.release-legend]
   recommendation-composition:
     statement: >-
-      Recommendation strings come from a loose multi-site MagView reporting schema with expected
-      formatting heterogeneity.
+      Recommendation strings come from multi-site MagView reporting and may combine several codes
+      with formatting that varies across sites and time.
     status: reconciled
     caveats:
       - Preserve the source string rather than imposing a canonical grammar.
@@ -56,14 +56,11 @@ claims:
       - open-v2.embedv2-documentation
   recommendation-code-mappings:
     statement: >-
-      Mappings for valid recommendation codes absent from the released legend are currently
-      unknown; there is no single authoritative owner or versioned dictionary across the
-      contributing clinical systems.
+      Recommendation codes absent from the released legend are valid source codes whose meanings
+      are not documented.
     status: unresolved
     caveats:
-      - >-
-        Resolving a code requires system-specific investigation and data processing; do not
-        guess or silently normalize undocumented recommendation codes.
+      - Do not guess or silently normalize undocumented recommendation codes.
     sources:
       - open-v2.release-legend
       - open-v2.embedv2-documentation

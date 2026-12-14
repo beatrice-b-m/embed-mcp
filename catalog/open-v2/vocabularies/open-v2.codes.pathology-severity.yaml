@@ -6,7 +6,7 @@ evidence: [public_documentation]
 caveats:
   - "The scale is inverse: lower values represent more severe pathology."
   - Null means no pathology is attached and is not a benign or negative category.
-  - Internal raw value 6 is not retained in the canonical exported context.
+  - Valid values are 0 through 5; no other value is a severity group.
 codes:
   "0": Invasive breast cancer
   "1": In-situ breast cancer

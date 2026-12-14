@@ -6,9 +6,11 @@ cardinality:
   sources_per_target: zero_or_more
 evidence: [release_schema, release_legend, inference, unresolved]
 hazards:
-  - Do not enforce this as a complete foreign key without profile-specific verification.
+  - Do not treat this as a complete foreign key.
 caveats:
-  - The report patient surface may extend beyond patients_anon; no anti-join was registered.
+  - >-
+    The report patient surface may extend beyond patients_anon; referential coverage is not
+    documented.
 relationships: [clinical.patient-report]
 source_columns: [open-v2.reports_anon#empi_anon]
 target_columns: [open-v2.patients_anon#empi_anon]

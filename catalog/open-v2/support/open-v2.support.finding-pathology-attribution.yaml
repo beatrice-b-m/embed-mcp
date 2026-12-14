@@ -2,8 +2,8 @@ kind: profile_support
 evidence_status: supported
 representation_status: supported
 representation_summary: >-
-  A physical finding-to-pathology tuple is registered, but its attribution is optional,
-  incomplete, and many-to-many.
+  Pathology rows carry a finding tuple that links them to imaging findings, but the attribution
+  is optional, incomplete, and many-to-many.
 representation_caveats:
   - Supported linkage metadata is not complete outcome ascertainment.
 search_terms: [finding pathology coverage, attribution completeness]

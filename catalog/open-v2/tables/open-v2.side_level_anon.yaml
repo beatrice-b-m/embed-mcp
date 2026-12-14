@@ -11,8 +11,8 @@ keys:
     evidence: [release_schema, observed_source_values]
     caveats:
       - >-
-        Release uniqueness retained null side as a state; this is not a SQL uniqueness
-        constraint over nullable columns.
+        Uniqueness treats a null side as its own value; this is not a SQL uniqueness constraint
+        over nullable columns.
       - The relationship between null, bilateral, left, and right rows is unresolved.
     columns: [acc_anon, side]
   accession_identifier:

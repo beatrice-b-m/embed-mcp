@@ -2,9 +2,7 @@ kind: table
 label: risk_anon
 grain: risk_assessment
 caveats:
-  - >-
-    Risk-to-exam referential coverage remains unresolved; risk scores were calculated during
-    clinical care and extracted from MagView.
+  - Risk-to-exam referential coverage is not documented.
 keys:
   accession_identifier:
     key_type: natural
@@ -31,8 +29,8 @@ keys:
     evidence: [release_schema]
     caveats:
       - >-
-        Parquet metadata identifies a pandas index; its uniqueness and stability were not
-        established for relationship use.
+        Parquet metadata identifies a pandas index; its uniqueness and stability are not
+        documented for relationship use.
     columns: [__index_level_0__]
 objects:
   risk_assessment:

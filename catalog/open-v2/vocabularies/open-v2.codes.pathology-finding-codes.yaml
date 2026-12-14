@@ -6,8 +6,8 @@ parsing: shared_slot_dictionary
 evidence: [release_legend, public_documentation]
 caveats:
   - >-
-    All observed source-system codes are valid, but codes absent from the release legend retain
-    unknown mappings pending internal investigation.
+    All source-system codes are valid, but codes absent from the release legend have undocumented
+    meanings.
   - >-
     The shared dictionary applies to procedure-associated path1 through path10 slots; slot
     position and duplicate occurrences are not decision-making signals.

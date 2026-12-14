@@ -2,13 +2,13 @@ kind: table
 label: combined_anon
 grain: wide_row
 caveats:
-  - No tested standard natural-key join reproduces this table.
+  - No natural-key join of the normalized tables reproduces this table.
   - >-
-    Its construction and authority when repeated values disagree with normalized tables remain
-    unresolved.
+    The release does not document its construction or which value is authoritative when repeated
+    values disagree with the normalized tables.
   - >-
-    Its column mappings transfer canonical feature context only; value equality, derivation,
-    observed domain, and occurrence-specific missingness were not established.
+    Its columns share feature meaning with the normalized tables, but value equality, derivation,
+    value domain, and missingness are not documented to match them.
 keys:
   finding_tuple:
     key_type: natural
@@ -28,7 +28,7 @@ keys:
     evidence: [release_schema, cross_table_check]
     caveats:
       - >-
-        The retained index is release-local construction provenance, not a clinical key or
+        The index is release-local construction provenance, not a clinical key or
         current row position.
       - The wide index contains rows outside both normalized finding-table index surfaces.
     columns: [__index_level_0__]

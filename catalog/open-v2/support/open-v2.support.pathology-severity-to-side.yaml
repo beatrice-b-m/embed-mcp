@@ -2,7 +2,7 @@ kind: profile_support
 evidence_status: supported
 representation_status: supported
 representation_summary: >-
-  Open-v2 supplies a breast-side pathology-severity result concept whose verified rollup takes
+  Open-v2 supplies a breast-side pathology-severity result concept whose rollup takes
   the minimum represented severity in the applicable side group.
 representation_caveats:
   - >-

@@ -50,7 +50,7 @@ claims:
     sources: [open-v2.release-schema, open-v2.release-legend]
   imaging-link-tuple:
     statement: >-
-      The registered pathology-to-imaging association uses accession, finding side, and finding
+      The pathology-to-imaging association uses accession, finding side, and finding
       number, but is optional and can match multiple rows in either direction.
     status: reconciled
     caveats:
@@ -58,7 +58,7 @@ claims:
     sources: [open-v2.release-schema]
   finding-versus-biopsy-side:
     statement: >-
-      The side component of the registered imaging relationship is finding side, not biopsy
+      The side component of the pathology-to-imaging relationship is finding side, not biopsy
       side.
     status: verified
     caveats:
@@ -78,14 +78,11 @@ claims:
       - open-v2.embedv2-documentation
   pathology-code-mappings:
     statement: >-
-      Pathology descriptor codes observed in open-v2 but absent from the released legend are
-      valid source-system codes with mappings that are currently unknown; there is no single
-      authoritative owner or versioned dictionary across the contributing clinical systems.
+      Pathology descriptor codes present in open-v2 but absent from the released legend are
+      valid source-system codes whose meanings are not documented.
     status: unresolved
     caveats:
-      - >-
-        Retain unknown codes as observed; resolving one requires system-specific investigation
-        and data processing.
+      - Retain unknown codes as recorded; do not guess or silently normalize their meanings.
     sources:
       - open-v2.release-legend
       - open-v2.embedv2-documentation
@@ -117,7 +114,7 @@ claims:
       - open-v2.embedv2-documentation
   patient-aggregate-absence:
     statement: >-
-      The registered open-v2 bindings expose pathology-severity values and side- and exam-level
+      The released open-v2 tables expose pathology-severity values and side- and exam-level
       rollups but no patient-level pathology-severity result field or supplied longitudinal
       outcome rollup.
     status: verified
@@ -125,12 +122,10 @@ claims:
       - >-
         Absence of a supplied field does not prohibit an analyst-defined policy; no single
         policy is authoritative.
-    sources:
-      - open-v2.release-schema
-      - open-v2.embedv2-documentation
+    sources: [open-v2.release-schema]
   outcome-capture-not-established:
     statement: >-
-      The registered open-v2 metadata and public pathology-attribution documentation do not
+      The released open-v2 tables and public pathology-attribution documentation do not
       establish complete capture of breast-cancer outcomes, outside-system diagnoses, or
       longitudinal follow-up.
     status: unresolved
