@@ -2,15 +2,14 @@ kind: context
 label: Open-v2 risk-assessment context
 context_type: interpretation_guardrail
 definition: >-
-  Risk outputs were calculated during clinical care in MagView and ordinary values are
-  tentatively believed to use percentage points, but the risk table, field variants, exceptional
-  values, and model versions require internal investigation.
+  Risk outputs were calculated during clinical care in MagView; ordinary values are tentatively
+  understood to use percentage points, while field variants, exceptional values, and model
+  versions are not documented.
 search_terms: [risk assessment, IBIS risk, NCI risk, risk horizon, risk temporal availability]
 caveats:
   - >-
     Risk output and BI-RADS assessment are different constructs and must not be substituted for
     one another.
-  - No field is approved for modeling or release merely because it appears in risk_anon.
 topics: [topic.risk, topic.temporal, topic.workflow]
 about:
   - risk.ibis_brca1
@@ -41,9 +40,8 @@ claims:
     sources: [open-v2.release-schema]
   risk-semantics:
     statement: >-
-      Ordinary NCI and IBIS outputs are tentatively believed to use percentage points, but the
-      risk table has not been validated in depth.
-      IBISPOP10, IBISPOPL, and IBIS_TD1 through IBIS_TD4 lack confirmed definitions; meanings of
+      Ordinary NCI and IBIS outputs are tentatively understood to use percentage points.
+      IBISPOP10, IBISPOPL, and IBIS_TD1 through IBIS_TD4 lack documented definitions; meanings of
       -35, -2, and 100 and the generating model versions are also unknown.
     status: unresolved
     caveats:
@@ -52,14 +50,13 @@ claims:
         numeric physical type.
     sources:
       - open-v2.release-schema
-      - open-v2.catalog-linkage-review
-      - open-v2.maintainer-clarification-2026-07-29
+      - open-v2.embedv2-documentation
   exam-coverage:
     statement: >-
       The risk-to-exam relationship is optional and does not establish that every exam has a
       risk record.
     status: reconciled
-    sources: [open-v2.catalog-linkage-review]
+    sources: [open-v2.release-schema]
   risk-availability:
     statement: >-
       The released risk scores were calculated during clinical care and extracted from the
@@ -70,4 +67,4 @@ claims:
         Clinical-time calculation does not by itself establish the exact calculation timestamp
         within the study episode.
     sources:
-      - open-v2.maintainer-clarification-2026-07-29
+      - open-v2.embedv2-documentation

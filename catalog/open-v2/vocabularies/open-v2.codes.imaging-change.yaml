@@ -3,6 +3,7 @@ label: Finding-change codes
 completeness: unknown
 null_meaning: [undocumented]
 parsing: comma_composed_undocumented
+legend_role: release_legend
 evidence: [release_legend]
 codes:
   "-": decrease in size

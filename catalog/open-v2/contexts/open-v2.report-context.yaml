@@ -3,16 +3,14 @@ label: Open-v2 report lifecycle context
 context_type: interpretation_guardrail
 definition: >-
   Reports are accession-linked records whose sequence orders successive MagView report versions;
-  source heterogeneity can produce duplicate natural tuples and the addendum-flag relationship
-  remains unverified.
+  source heterogeneity can produce duplicate natural tuples, and the relationship to the
+  addendum flag is not documented.
 search_terms: [report lifecycle, report sequence, rseq, addendum, report multiplicity]
 caveats:
   - >-
     Use minimum and maximum rseq for earliest and latest represented report versions; do not
     rely on tuple uniqueness.
-  - >-
-    Treat report text as potentially sensitive and do not expose raw values through this context
-    service.
+  - Treat report text as potentially sensitive clinical narrative.
 topics: [topic.imaging, topic.report, topic.temporal, topic.workflow]
 about:
   - imaging.addendum_flag
@@ -31,15 +29,14 @@ claims:
     status: verified
     sources:
       - open-v2.release-schema
-      - open-v2.maintainer-clarification-2026-07-29
+      - open-v2.embedv2-documentation
   natural-key-limit:
     statement: >-
-      No tested natural tuple uniquely identifies every report row in the registered open-v2
-      review.
+      No natural tuple of released columns uniquely identifies every report row.
     status: reconciled
     caveats:
       - The technical export index is not a documented durable report identifier.
-    sources: [open-v2.catalog-linkage-review]
+    sources: [open-v2.release-schema]
   sequence-meaning:
     statement: >-
       MagView increments rseq when a new report version is created; within an accession the
@@ -52,13 +49,12 @@ claims:
       - Ordinary source-system and site heterogeneity can produce duplicate natural tuples.
     sources:
       - open-v2.release-schema
-      - open-v2.catalog-linkage-review
-      - open-v2.maintainer-clarification-2026-07-29
+      - open-v2.embedv2-documentation
   addendum-link:
     statement: >-
       Reports with rseq greater than the accession minimum are expected to be later report
       versions and generally addendums, but real-world exceptions and the relationship to the
-      processing-derived imaging addendum_flag have not been directly validated.
+      processing-derived imaging addendum_flag are not documented.
     status: unresolved
     caveats:
       - >-
@@ -67,8 +63,7 @@ claims:
     sources:
       - open-v2.release-schema
       - open-v2.release-legend
-      - open-v2.catalog-linkage-review
-      - open-v2.maintainer-clarification-2026-07-29
+      - open-v2.embedv2-documentation
   finding-join-multiplication:
     statement: >-
       Joining report rows to finding-grain tables by accession can multiply both report and
@@ -76,4 +71,4 @@ claims:
     status: reconciled
     caveats:
       - Aggregate or select reports only under an explicit report policy.
-    sources: [open-v2.catalog-linkage-review]
+    sources: [open-v2.release-schema]

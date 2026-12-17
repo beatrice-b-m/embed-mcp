@@ -2,9 +2,7 @@ kind: table
 label: patients_anon
 grain: patient
 caveats:
-  - >-
-    This patient surface is not a declaration that every auxiliary-table patient must occur
-    here.
+  - Not every patient referenced by another table is guaranteed a row here.
 keys:
   patient_identifier:
     key_type: natural
@@ -13,7 +11,7 @@ keys:
     evidence: [release_schema, observed_source_values]
     caveats:
       - >-
-        Uniqueness and completeness were verified for open-v2; no cross-release constraint is
+        The identifier is unique and complete in this release; no cross-release constraint is
         documented.
       - The anonymized identifier is opaque and must not be interpreted as a clinical value.
     columns: [empi_anon]

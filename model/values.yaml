@@ -28,6 +28,7 @@ evidence_kinds:
   observed_source_values: Established by targeted inspection of represented source values.
   cross_table_check: Established by comparing tables within a release.
   maintainer_confirmed: Confirmed by a dataset maintainer.
+  public_documentation: Established by public dataset documentation.
   inference: Inferred by catalog authors from other evidence.
   unresolved: Evidence is incomplete or conflicting.
 

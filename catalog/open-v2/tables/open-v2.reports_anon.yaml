@@ -2,8 +2,7 @@ kind: table
 label: reports_anon
 grain: report
 caveats:
-  - No tested natural key uniquely identifies all report rows.
-  - Report content was not read during the registered investigation.
+  - No natural key of released columns uniquely identifies all report rows.
 keys:
   accession_sequence:
     key_type: natural
@@ -39,7 +38,7 @@ objects:
     authority: preferred
     derivation: source
     caveats:
-      - No tested natural tuple is unique for every row.
+      - No natural tuple of released columns is unique for every row.
     object: radiology_report
     cites:
       - open-v2.report-context#separate-report-surface

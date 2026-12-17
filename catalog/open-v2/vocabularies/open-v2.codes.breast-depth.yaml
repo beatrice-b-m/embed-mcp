@@ -3,6 +3,7 @@ label: Breast depth and grid codes
 completeness: unknown
 null_meaning: [undocumented]
 parsing: atomic
+legend_role: release_legend
 evidence: [release_legend]
 codes:
   "1": 1A

@@ -8,7 +8,7 @@ evidence: [release_schema, release_legend, inference, unresolved]
 hazards:
   - When exam context matters, join risk to exam by accession and validate patient identifiers.
 caveats:
-  - The direct patient reference is plausible but referential coverage was not checked.
+  - The direct patient reference is expected, but referential coverage is not documented.
 relationships: [clinical.patient-risk-assessment]
 source_columns: [open-v2.risk_anon#empi_anon]
 target_columns: [open-v2.patients_anon#empi_anon]

@@ -2,7 +2,7 @@ kind: profile_support
 evidence_status: supported
 representation_status: supported
 representation_summary: >-
-  Open-v2 supplies an exam pathology-severity result concept whose verified rollup takes the
+  Open-v2 supplies an exam pathology-severity result concept whose rollup takes the
   minimum represented severity in the applicable exam group.
 representation_caveats:
   - >-

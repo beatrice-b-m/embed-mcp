@@ -3,6 +3,7 @@ label: Other mammographic-finding codes
 completeness: unknown
 null_meaning: [undocumented]
 parsing: comma_composed_undocumented
+legend_role: release_legend
 evidence: [release_legend]
 codes:
   "1": area of post-lumpectomy and radiation change

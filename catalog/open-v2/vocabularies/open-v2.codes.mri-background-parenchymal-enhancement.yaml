@@ -3,6 +3,7 @@ label: MRI background parenchymal enhancement codes
 completeness: unknown
 null_meaning: [undocumented]
 parsing: atomic
+legend_role: release_legend
 evidence: [release_legend]
 codes:
   A: There is marked background parenchymal enhancement.

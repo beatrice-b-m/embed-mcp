@@ -11,7 +11,7 @@ search_terms:
   - legal sex
   - EMBED version
 caveats:
-  - Do not convert data-quality errors into sentinel meanings without field-specific evidence.
+  - Data-quality errors in these fields, such as zero ages, are not sentinel codes.
   - >-
     Administrative legal sex, gender identity, and self-identified heritage are distinct
     constructs.
@@ -37,7 +37,7 @@ claims:
       - The specific pregnancy event represented by pregnancy age remains unresolved.
     sources:
       - open-v2.release-schema
-      - open-v2.maintainer-clarification-2026-07-29
+      - open-v2.embedv2-documentation
   age-at-exam-deidentification:
     statement: >-
       Age at exam is calculated from the patient birth date and study date after both dates
@@ -48,7 +48,7 @@ claims:
       - The shifted calendar dates must not be interpreted literally.
     sources:
       - open-v2.release-schema
-      - open-v2.maintainer-clarification-2026-07-29
+      - open-v2.embedv2-documentation
   ashkenazi-heritage:
     statement: >-
       The Ashkenazi indicator represents self-identified Ashkenazi Jewish heritage recorded as a
@@ -58,7 +58,7 @@ claims:
       - Completeness, reliability, encoding, and null semantics are not established.
     sources:
       - open-v2.release-schema
-      - open-v2.maintainer-clarification-2026-07-29
+      - open-v2.embedv2-documentation
   legal-sex:
     statement: >-
       The released gender-description field represents patient legal sex at the time of the
@@ -68,7 +68,7 @@ claims:
       - This field does not represent gender identity.
     sources:
       - open-v2.release-schema
-      - open-v2.maintainer-clarification-2026-07-29
+      - open-v2.embedv2-documentation
   release-version-meaning:
     statement: >-
       The EMBED data-version field records the first EMBED release version in which the element
@@ -79,4 +79,4 @@ claims:
     sources:
       - open-v2.release-schema
       - open-v2.release-legend
-      - open-v2.maintainer-clarification-2026-07-29
+      - open-v2.embedv2-documentation

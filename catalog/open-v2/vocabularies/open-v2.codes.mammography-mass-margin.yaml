@@ -3,6 +3,7 @@ label: Mammographic mass-margin codes
 completeness: unknown
 null_meaning: [undocumented]
 parsing: atomic
+legend_role: release_legend
 evidence: [release_legend]
 codes:
   D: Circumscribed

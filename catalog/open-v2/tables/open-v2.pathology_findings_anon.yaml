@@ -12,7 +12,7 @@ keys:
     completeness: incomplete
     evidence: [release_schema, cross_table_check]
     caveats:
-      - No tested clinical tuple uniquely identifies every pathology row.
+      - No clinical tuple of released columns uniquely identifies every pathology row.
       - Complete tuples may resolve to more than one imaging row.
     columns: [acc_anon, side, numfind]
   export_index:

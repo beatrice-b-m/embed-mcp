@@ -33,7 +33,7 @@ claims:
     status: reconciled
     caveats:
       - Treat accession identifiers as opaque and release-scoped.
-    sources: [open-v2.release-schema, open-v2.catalog-linkage-review]
+    sources: [open-v2.release-schema]
   many-source-rows:
     statement: >-
       Multiple imaging-finding or wide rows may reference the same linked exam, so joined exam
@@ -41,7 +41,7 @@ claims:
     status: reconciled
     caveats:
       - This is a row-multiplication hazard, not an empirical frequency claim.
-    sources: [open-v2.catalog-linkage-review]
+    sources: [open-v2.release-schema]
   flag-equivalence:
     statement: >-
       The linked-study flag and linked-accession presence are expected to describe the same
@@ -52,8 +52,7 @@ claims:
     sources:
       - open-v2.release-schema
       - open-v2.release-legend
-      - open-v2.catalog-linkage-review
-      - open-v2.maintainer-clarification-2026-07-29
+      - open-v2.embedv2-documentation
   link-meaning:
     statement: >-
       A linked accession identifies a same-episode exam linked at study time; it does not
@@ -62,4 +61,4 @@ claims:
     caveats:
       - Use the linked exams' study dates for their temporal context.
     sources:
-      - open-v2.maintainer-clarification-2026-07-29
+      - open-v2.embedv2-documentation

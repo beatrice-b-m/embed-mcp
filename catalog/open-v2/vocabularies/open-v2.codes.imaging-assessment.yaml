@@ -3,6 +3,7 @@ label: BI-RADS assessment codes
 completeness: unknown
 null_meaning: [undocumented]
 parsing: atomic
+legend_role: release_legend
 evidence: [release_legend]
 codes:
   A: Additional evaluation
